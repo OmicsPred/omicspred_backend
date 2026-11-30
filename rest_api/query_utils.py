@@ -102,8 +102,14 @@ def filter_data(queryset, filter_params, data_type:str='score') -> QuerySet:
         return queryset
 
     query_prefix = ''
+    publication_prefix = ''
+    score_prefix = ''
     if data_type == 'score':
         query_prefix = 'dataset__'
+        publication_prefix = query_prefix
+    elif data_type == 'phewas':
+        query_prefix = 'dataset__'
+        score_prefix = 'score__'
 
     filters_data = {}
     for chunk in filter_params.split(';'):
@@ -125,22 +131,22 @@ def filter_data(queryset, filter_params, data_type:str='score') -> QuerySet:
     if 'anc' and 'stage' in filters_data:
         query_filter_list = filter_by_ancestry(filters_data)
 
-    if 'score_id' in filters_data:
+    if 'score_id' in filters_data :
         filter_score_id = filters_data['score_id']
         if filter_score_id.startswith('OPGS'):
             score_num = get_score_num(filter_score_id)
-            query_filter_list.append(Q(num=score_num))
+            query_filter_list.append(Q(**{f'{score_prefix}num':score_num}))
         else:
-            query_filter_list.append(Q(name__iexact=filter_score_id))
+            query_filter_list.append(Q(**{f'{score_prefix}name__iexact':filter_score_id}))
 
-    if 'mt_id' in filters_data:
+    if 'mt_id' in filters_data :
         mt_id = filters_data['mt_id']
         mt_type = filters_data['mt_type']
         if mt_type in dtype:
             mt_dtype_model = dtype[mt_type]
             query_filter_list.append(
-                Q(**{f'{mt_dtype_model}__external_id__iexact': mt_id})
-                | Q(**{f'{mt_dtype_model}__name__icontains': mt_id})
+                Q(**{f'{score_prefix}{mt_dtype_model}__external_id__iexact': mt_id})
+                | Q(**{f'{score_prefix}{mt_dtype_model}__name__icontains': mt_id})
             )
 
     if 'platform' in filters_data:
@@ -151,14 +157,25 @@ def filter_data(queryset, filter_params, data_type:str='score') -> QuerySet:
 
     if 'publication' in filters_data:
         pub_num = get_publication_num(filters_data['publication'])
-        query_filter_list.append(Q(**{f'{query_prefix}publication_id': pub_num}))
+        query_filter_list.append(Q(**{f'{publication_prefix}publication_id': pub_num}))
 
     if 'tissue' in filters_data:
         query_filter_list.append(Q(**{f'{query_prefix}tissue__id__iexact': filters_data['tissue']}))
 
+    if 'tissue_type' in filters_data:
+        if filters_data['tissue_type'] != 'cell_tissue':
+            query_filter_list.append(Q(**{f'{query_prefix}type__iexact': filters_data['tissue_type']}))
+
     if 'dataset' in filters_data:
         dataset_num = get_dataset_num(filters_data['dataset'])
         query_filter_list.append(Q(dataset__num=dataset_num))
+
+    if 'phenotype' in filters_data:
+        phenotype = filters_data['phenotype']
+        query_filter_list.append(
+            Q(**{f'phenotypes__id__iexact':phenotype})
+            | Q(**{f'phenotypes__label__icontains': phenotype})
+        )
 
     if 'gwas' in filters_data:
         query_filter_list.append(Q(samples__source_gwas_catalog__iexact=filters_data['gwas']))

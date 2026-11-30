@@ -47,7 +47,7 @@ only_dict = {
     'scores_pp_table': [
         *score_cols_base, 'ancestry',
         'dataset__id', 'dataset__name',
-        'dataset__platform__version', *dataset_publication, *tissue_cols_base,
+        'dataset__platform__version', *dataset_publication, *tissue_cols_base
     ],
     'metabolite': [
         'id', 'name', 'external_id', 'pathway_group_id', 'pathway_subgroup_id',
@@ -74,9 +74,9 @@ defer_dict = {
 
 performance_metric = [Prefetch('performance_metric', queryset=Metric.objects.only('id', 'performance_id', 'name_short', 'estimate').all())]
 related_dict = {
-    'metabolites': [Prefetch('metabolites', queryset=Metabolite.objects.only(*only_dict['metabolite']).select_related('pathway_group', 'pathway_subgroup').all().order_by('id'))],
-    'proteins': [Prefetch('proteins', queryset=Protein.objects.only('id', 'name', 'external_id', 'external_id_source', 'description', 'synonyms').all().order_by('id'))],
-    'genes': [Prefetch('genes', queryset=Gene.objects.only('id', 'name', 'external_id', 'external_id_source', 'synonyms', 'biotype', 'description', 'retired_gene_model').all().order_by('id'))],
+    'metabolites': [Prefetch('metabolites', queryset=Metabolite.objects.only(*only_dict['metabolite']).select_related('pathway_group', 'pathway_subgroup').all())], # .order_by('id'))]
+    'proteins': [Prefetch('proteins', queryset=Protein.objects.only('id', 'name', 'external_id', 'external_id_source', 'description', 'synonyms').all())], # .order_by('id'))]
+    'genes': [Prefetch('genes', queryset=Gene.objects.only('id', 'name', 'external_id', 'external_id_source', 'synonyms', 'biotype', 'description', 'retired_gene_model').all())], # .order_by('id'))]
     'molecular_traits': [
         Prefetch('genes', queryset=Gene.objects.defer('xrefs').all()),
         Prefetch('transcripts', queryset=Transcript.objects.defer('xrefs', 'gene_id').all()),

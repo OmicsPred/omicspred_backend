@@ -1,17 +1,26 @@
 from .common import *
 
-class RestListTissues(generics.ListAPIView):
+class RestListCellsTissues(generics.ListAPIView):
     """
-    Retrieve all the Tissues
+    Retrieve all the Cells & Tissues
     Endpoint: /api/tissue/all
     """
     serializer_class = TissueSerializerScoresCount
-    queryset = Tissue.objects.prefetch_related(*related_dict['tissue_prefetch']).all().order_by('label')
+
+    def get_queryset(self):
+        request_obj = self.request
+        queryset = Tissue.objects.prefetch_related(*related_dict['tissue_prefetch']).all().order_by('label')
+
+        # Table filter data - FOR PRIVATE USE CASE
+        table_filter = normalize_query_param(request_obj,'table_filter')
+        queryset = filter_data(queryset, table_filter, 'tissue')
+
+        return queryset
 
 
-class RestTissue(generics.ListAPIView):
+class RestCellTissue(generics.ListAPIView):
     """
-    Retrieve the Tissue information from a given tissue (external ID or name)
+    Retrieve the Cell/Tissue information from a given cell or tissue (external ID or name)
     Endpoint: /api/tissue/<tissue>
     """
     def get(self, request, tissue):
