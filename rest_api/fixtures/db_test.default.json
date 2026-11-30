@@ -269,6 +269,16 @@
         }
     },
     {
+        "model": "omicspred.Tissue",
+        "pk": "CL_0000738",
+        "fields": {
+            "label": "leukocyte",
+            "description": "An achromatic cell of the myeloid or lymphoid lineages capable of ameboid movement, found in blood or other tissue.",
+            "url": "http://purl.obolibrary.org/obo/CL_0000738",
+            "type": "cell"
+        }
+    },
+    {
         "model": "omicspred.Dataset",
         "pk": 1,
         "fields": {
@@ -291,6 +301,7 @@
             "study_url": "https://www.omicspred.com",
             "training_window": "genome-wide",
             "species_id": 9606,
+            "reported_cell_tissue": "immune cell",
             "tissue_id": "UBERON_0001969",
             "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
             "samples_training": [ 1 ],
@@ -319,6 +330,7 @@
             "training_window": "genome-wide",
             "study_url": "https://www.omicspred.com",
             "species_id": 9606,
+            "reported_cell_tissue": "blood",
             "tissue_id": "BTO_0000133",
             "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
             "samples_training": [ 1 ],
@@ -347,6 +359,7 @@
             "method_name": "Bayesian Ridge regression",
             "training_window": "genome-wide",
             "species_id": 9606,
+            "reported_cell_tissue": "blood",
             "tissue_id": "UBERON_0001969",
             "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
             "samples_training": [ 1 ],
@@ -376,6 +389,7 @@
             "study_url": "https://www.omicspred.com",
             "training_window": "genome-wide",
             "species_id": 9606,
+            "reported_cell_tissue": "blood",
             "tissue_id": "UBERON_0001969",
             "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
             "samples_training": [ 1 ],
