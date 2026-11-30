@@ -37,7 +37,7 @@ class ExportSQLiteTest(TestCase):
             try:
                 os.remove(output_sqlite_filepath)
             except OSError:
-                print (f'Deletion of the existing output SQLite file prior to it\'s regeneration failed ({output_filepath}).')
+                print (f'Deletion of the existing output SQLite file prior to it\'s regeneration failed ({output_sqlite_filepath}).')
                 exit()
     # Create directory if it doesn't exist
     if not os.path.isdir(output_sqlite_dir):
@@ -89,7 +89,7 @@ class ExportSQLiteTest(TestCase):
         print("\n## Test SQLite export ##")
         print("> Test SQLite export")
         datasets = Dataset.objects.filter(id=self.opd_id)
-        sqlite_export = SqliteExport(self.opp_id,self.output_sqlite_dir,self.scoring_files_dir,datasets,self.use_different_id_as_gene,self.has_rho)
+        sqlite_export = SqliteExport(self.opp_id,self.output_sqlite_dir,self.scoring_files_dir,datasets,self.use_different_id_as_gene,sqlite_default_values,self.has_rho)
         sqlite_export.generate_sqlite_files(True)
 
         sqlite_ref_connection = sqlite3.connect(self.ref_sqlite_filepath)

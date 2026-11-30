@@ -4,7 +4,6 @@ import csv
 import sqlite3
 import shutil
 from omicspred.models import *
-from exports.config import sqlite_default_values
 
 
 class SqliteExport:
@@ -73,12 +72,13 @@ class SqliteExport:
     }
 
 
-    def __init__(self, opp_id:str, sqlite_dir:str, scoring_files_dir:str, datasets: list, use_different_id_as_gene:bool, has_rho:bool, insert_block_max:int=100):
+    def __init__(self, opp_id:str, sqlite_dir:str, scoring_files_dir:str, datasets: list, use_different_id_as_gene:bool, sqlite_default_values:dict, has_rho:bool, insert_block_max:int=100):
         self.opp_id = opp_id
         self.sqlite_dir = sqlite_dir
         self.scoring_files_dir = scoring_files_dir
         self.datasets = datasets # List of Dataset models
         self.use_different_id_as_gene = use_different_id_as_gene
+        self.sqlite_default_values = sqlite_default_values
         self.has_rho = has_rho
         self.insert_block_max = insert_block_max
 
@@ -293,7 +293,7 @@ class SqliteExport:
                 dataset_label = f'{ds_components[0]}_{ds_components[3]}_{ds_components[1]}_{ds_components[2]}'
                 method_name = self.methods_mapping[ds_components[2]]
                 platform_name = self.platforms_mapping[ds_components[1]]
-                if method_name != sqlite_default_values['method_name'] or platform_name != sqlite_default_values['platform_name']:
+                if method_name != self.sqlite_default_values['method_name'] or platform_name != self.sqlite_default_values['platform_name']:
                     print('\t> Skipped')
                     continue
             dataset_label = dataset_label.replace(' - ','_').replace(' ','_').replace("'",'_').replace("-",'_').replace("/","-")

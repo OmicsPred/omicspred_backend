@@ -106,6 +106,6 @@ def run(*args):
     ds_selection = DatasetsSelection()
     datasets = ds_selection.get_datasets()
     # Create SqliteExport object
-    sqlite_export = SqliteExport(opp_id,output_sqlite_dir,scoring_files_dir,datasets,use_different_id_as_gene,has_rho)
+    sqlite_export = SqliteExport(opp_id,output_sqlite_dir,scoring_files_dir,datasets,use_different_id_as_gene,sqlite_default_values,has_rho)
     # Generate SQLite export file(s)
     sqlite_export.generate_sqlite_files(skip_zip)
