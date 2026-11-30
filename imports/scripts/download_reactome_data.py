@@ -62,7 +62,7 @@ def run(*args):
     # Download ChEBI
     print("\n# Download ChEBI data")
     chebi_filename = 'ChEBI2Reactome.txt'
-    chebi_download = download_file(f'{url_root}{chebi_filename}', chebi_filename, reactome_dir, 'ChEBI2Reactome_LOW_Levels_human.txt')
+    chebi_download = download_file(f'{url_root}{chebi_filename}', chebi_filename, f'{reactome_dir}/ChEBI', 'ChEBI2Reactome_LOW_Levels_human.txt')
     if chebi_download:
         print(">> ChEBI data download done")
     else:
@@ -71,7 +71,7 @@ def run(*args):
     # Download Ensembl
     print("\n# Download Ensembl data")
     ens_filename = 'Ensembl2Reactome.txt'
-    ens_download = download_file(f'{url_root}{ens_filename}', ens_filename, reactome_dir, 'Ensembl2Reactome_LOW_Levels_human.txt')
+    ens_download = download_file(f'{url_root}{ens_filename}', ens_filename, f'{reactome_dir}/Ensembl', 'Ensembl2Reactome_LOW_Levels_human.txt')
     if ens_download:
         print(">> Ensembl data download done")
     else:
