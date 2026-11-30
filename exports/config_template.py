@@ -1,3 +1,8 @@
+## Project info
+study_name = '<name_of_the_study_dir>'
+project_dir = '<root_dir_of_omicspred>'
+study_dir = f'{project_dir}/Studies/{study_name}'
+
 ## Dataset selection
 dataset_selection = { '<dataset_column>': '<dataset_value(s)>' }
 # e.g.:
@@ -21,7 +26,8 @@ sqlite_default_values = {
     'scoring_files_dir': '<path_to_scoring_files_dataset_directory>', # Uncompressed dataset directory 
     'method_name': '<dataset_method_name>',  # Only needed for GTEx exports
     'platform_name': '<platform_name>',      # Only needed for GTEx exports
-    'use_different_id_as_gene': '<opgs_id_OR_name>' # Use the OmicsPred ID, the score name in the 'gene' column or not. None if the key is missing
+    'use_different_id_as_gene': '<opgs_id_OR_name>', # Use the OmicsPred ID, the score name in the 'gene' column or not. None if the key is missing
+    'use_rho': '<True_or_False>' # Indicate if the data contains Rho values
 }
 
 # Scoring files exports - only for PredictDB studies

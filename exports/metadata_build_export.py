@@ -40,7 +40,7 @@ class MetadataExport:
             filename = self.sqlite_file.replace('.db','_metadata.xlsx')
         elif use_dataset_name == True:
             fn_raw_prefix = f'{self.dataset_id}_{self.dataset.name}'
-            fn_prefix = fn_raw_prefix.replace(' - ','_').replace('.','_').replace(' ','_').replace('__','_')
+            fn_prefix = fn_raw_prefix.replace(' - ','_').replace('.','_').replace(' ','_').replace('__','_').replace('/','-')
             filename = f'{fn_prefix}_metadata.xlsx'
         else:
             filename = f'{self.dataset_id}_metadata.xlsx'
@@ -57,7 +57,10 @@ class MetadataExport:
             if self.nested_attr_sep in field_name:
                 attrs = field_name.split(self.nested_attr_sep)
                 nested_model = getattr(model,attrs[0])
-                value = getattr(nested_model,attrs[1])
+                if nested_model:
+                    value = getattr(nested_model,attrs[1])
+                else:
+                    value = None
                 export_data[field_name] = value
             else:
                 export_data[field_name] = getattr(model, field_name)

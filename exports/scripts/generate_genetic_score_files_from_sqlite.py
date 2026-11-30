@@ -74,55 +74,87 @@ datasets_info_test = {
     'Adipose_Subcutaneous': {'tissue_id': 'UBERON_0002190', 'db':f'{sqlite_file_prefix}Adipose_Subcutaneous{sqlite_file_suffix}.db'}
 }
 datasets_info = {
-    'Adipose_Subcutaneous': {'tissue_id': 'UBERON_0002190', 'db':f'{sqlite_file_prefix}Adipose_Subcutaneous{sqlite_file_suffix}.db'},
-    'Adipose_Visceral_Omentum': {'tissue_id': 'UBERON_0010414', 'db':f'{sqlite_file_prefix}Adipose_Visceral_Omentum{sqlite_file_suffix}.db'},
-    'Adrenal_Gland': {'tissue_id': 'UBERON_0002369', 'db':f'{sqlite_file_prefix}Adrenal_Gland{sqlite_file_suffix}.db'},
-    'Artery_Aorta': {'tissue_id': 'UBERON_0001496', 'db':f'{sqlite_file_prefix}Artery_Aorta{sqlite_file_suffix}.db'},
-    'Artery_Coronary': {'tissue_id': 'UBERON_0001621', 'db':f'{sqlite_file_prefix}Artery_Coronary{sqlite_file_suffix}.db'},
-    'Artery_Tibial': {'tissue_id': 'UBERON_0007610', 'db':f'{sqlite_file_prefix}Artery_Tibial{sqlite_file_suffix}.db'},
-    'Brain_Amygdala': {'tissue_id': 'UBERON_0001876', 'db':f'{sqlite_file_prefix}Brain_Amygdala{sqlite_file_suffix}.db'},
-    'Brain_Anterior_cingulate_cortex_BA24': {'tissue_id': 'UBERON_0009835', 'db':f'{sqlite_file_prefix}Brain_Anterior_cingulate_cortex_BA24{sqlite_file_suffix}.db'},
-    'Brain_Caudate_basal_ganglia': {'tissue_id': 'UBERON_0001873', 'db':f'{sqlite_file_prefix}Brain_Caudate_basal_ganglia{sqlite_file_suffix}.db'},
-    'Brain_Cerebellar_Hemisphere': {'tissue_id': 'UBERON_0002245', 'db':f'{sqlite_file_prefix}Brain_Cerebellar_Hemisphere{sqlite_file_suffix}.db'},
-    'Brain_Cerebellum': {'tissue_id': 'UBERON_0002037', 'db':f'{sqlite_file_prefix}Brain_Cerebellum{sqlite_file_suffix}.db'},
-    'Brain_Cortex': {'tissue_id': 'UBERON_0001870', 'db':f'{sqlite_file_prefix}Brain_Cortex{sqlite_file_suffix}.db'},
-    'Brain_Frontal_Cortex_BA9': {'tissue_id': 'UBERON_0009834', 'db':f'{sqlite_file_prefix}Brain_Frontal_Cortex_BA9{sqlite_file_suffix}.db'},
-    'Brain_Hippocampus': {'tissue_id': 'UBERON_0001954', 'db':f'{sqlite_file_prefix}Brain_Hippocampus{sqlite_file_suffix}.db'},
-    'Brain_Hypothalamus': {'tissue_id': 'UBERON_0001898', 'db':f'{sqlite_file_prefix}Brain_Hypothalamus{sqlite_file_suffix}.db'},
-    'Brain_Nucleus_accumbens_basal_ganglia': {'tissue_id': 'UBERON_0001882', 'db':f'{sqlite_file_prefix}Brain_Nucleus_accumbens_basal_ganglia{sqlite_file_suffix}.db'},
-    'Brain_Putamen_basal_ganglia': {'tissue_id': 'UBERON_0001874', 'db':f'{sqlite_file_prefix}Brain_Putamen_basal_ganglia{sqlite_file_suffix}.db'},
-    'Brain_Spinal_cord_cervical_c-1': {'tissue_id': 'UBERON_0006469', 'db':f'{sqlite_file_prefix}Brain_Spinal_cord_cervical_c-1{sqlite_file_suffix}.db'},
-    'Brain_Substantia_nigra': {'tissue_id': 'UBERON_0002038', 'db':f'{sqlite_file_prefix}Brain_Substantia_nigra{sqlite_file_suffix}.db'},
-    'Breast_Mammary_Tissue': {'tissue_id': 'UBERON_0008367', 'db':f'{sqlite_file_prefix}Breast_Mammary_Tissue{sqlite_file_suffix}.db'},
-    'Cells_Cultured_fibroblasts': {'tissue_id': 'EFO_0002009', 'db':f'{sqlite_file_prefix}Cells_Cultured_fibroblasts{sqlite_file_suffix}.db'},
-    'Cells_EBV-transformed_lymphocytes': {'tissue_id': 'EFO_0000572', 'db':f'{sqlite_file_prefix}Cells_EBV-transformed_lymphocytes{sqlite_file_suffix}.db'},
-    'Colon_Sigmoid': {'tissue_id': 'UBERON_0001159', 'db':f'{sqlite_file_prefix}Colon_Sigmoid{sqlite_file_suffix}.db'},
-    'Colon_Transverse': {'tissue_id': 'UBERON_0001157', 'db':f'{sqlite_file_prefix}Colon_Transverse{sqlite_file_suffix}.db'},
-    'Esophagus_Gastroesophageal_Junction': {'tissue_id': 'UBERON_0004550', 'db':f'{sqlite_file_prefix}Esophagus_Gastroesophageal_Junction{sqlite_file_suffix}.db'},
-    'Esophagus_Mucosa': {'tissue_id': 'UBERON_0006920', 'db':f'{sqlite_file_prefix}Esophagus_Mucosa{sqlite_file_suffix}.db'},
-    'Esophagus_Muscularis': {'tissue_id': 'UBERON_0004648', 'db':f'{sqlite_file_prefix}Esophagus_Muscularis{sqlite_file_suffix}.db'},
-    'Heart_Atrial_Appendage': {'tissue_id': 'UBERON_0006631', 'db':f'{sqlite_file_prefix}Heart_Atrial_Appendage{sqlite_file_suffix}.db'},
-    'Heart_Left_Ventricle': {'tissue_id': 'UBERON_0006566', 'db':f'{sqlite_file_prefix}Heart_Left_Ventricle{sqlite_file_suffix}.db'},
-    'Kidney_Cortex': {'tissue_id': 'UBERON_0001225', 'db':f'{sqlite_file_prefix}Kidney_Cortex{sqlite_file_suffix}.db'},
-    'Liver': {'tissue_id': 'UBERON_0001114', 'db':f'{sqlite_file_prefix}Liver{sqlite_file_suffix}.db'},
-    'Lung': {'tissue_id': 'UBERON_0008952', 'db':f'{sqlite_file_prefix}Lung{sqlite_file_suffix}.db'},
-    'Minor_Salivary_Gland': {'tissue_id': 'UBERON_0006330', 'db':f'{sqlite_file_prefix}Minor_Salivary_Gland{sqlite_file_suffix}.db'},
-    'Muscle_Skeletal': {'tissue_id': 'UBERON_0011907', 'db':f'{sqlite_file_prefix}Muscle_Skeletal{sqlite_file_suffix}.db'},
-    'Nerve_Tibial': {'tissue_id': 'UBERON_0001323', 'db':f'{sqlite_file_prefix}Nerve_Tibial{sqlite_file_suffix}.db'},
-    'Ovary': {'tissue_id': 'UBERON_0000992', 'db':f'{sqlite_file_prefix}Ovary{sqlite_file_suffix}.db'},
-    'Pancreas': {'tissue_id': 'UBERON_0001150', 'db':f'{sqlite_file_prefix}Pancreas{sqlite_file_suffix}.db'},
-    'Pituitary': {'tissue_id': 'UBERON_0000007', 'db':f'{sqlite_file_prefix}Pituitary{sqlite_file_suffix}.db'},
-    'Prostate': {'tissue_id': 'UBERON_0002367', 'db':f'{sqlite_file_prefix}Prostate{sqlite_file_suffix}.db'},
-    'Skin_Not_Sun_Exposed_Suprapubic': {'tissue_id': 'UBERON_0036149', 'db':f'{sqlite_file_prefix}Skin_Not_Sun_Exposed_Suprapubic{sqlite_file_suffix}.db'},
-    'Skin_Sun_Exposed_Lower_leg': {'tissue_id': 'UBERON_0004264', 'db':f'{sqlite_file_prefix}Skin_Sun_Exposed_Lower_leg{sqlite_file_suffix}.db'},
-    'Small_Intestine_Terminal_Ileum': {'tissue_id': 'UBERON_0001211', 'db':f'{sqlite_file_prefix}Small_Intestine_Terminal_Ileum{sqlite_file_suffix}.db'},
-    'Spleen': {'tissue_id': 'UBERON_0002106', 'db':f'{sqlite_file_prefix}Spleen{sqlite_file_suffix}.db'},
-    'Stomach': {'tissue_id': 'UBERON_0000945', 'db':f'{sqlite_file_prefix}Stomach{sqlite_file_suffix}.db'},
-    'Testis': {'tissue_id': 'UBERON_0000473', 'db':f'{sqlite_file_prefix}Testis{sqlite_file_suffix}.db'},
-    'Thyroid': {'tissue_id': 'UBERON_0002046', 'db':f'{sqlite_file_prefix}Thyroid{sqlite_file_suffix}.db'},
-    'Uterus': {'tissue_id': 'UBERON_0000995', 'db':f'{sqlite_file_prefix}Uterus{sqlite_file_suffix}.db'},
-    'Vagina': {'tissue_id': 'UBERON_0000996', 'db':f'{sqlite_file_prefix}Vagina{sqlite_file_suffix}.db'},
-    'Whole_Blood': {'tissue_id': 'UBERON_0013756', 'db':f'{sqlite_file_prefix}Whole_Blood{sqlite_file_suffix}.db'}
+    # 'Adipose_Subcutaneous': {'tissue_id': 'UBERON_0002190', 'db':f'{sqlite_file_prefix}Adipose_Subcutaneous{sqlite_file_suffix}.db'},
+    # 'Adipose_Visceral_Omentum': {'tissue_id': 'UBERON_0010414', 'db':f'{sqlite_file_prefix}Adipose_Visceral_Omentum{sqlite_file_suffix}.db'},
+    # 'Adrenal_Gland': {'tissue_id': 'UBERON_0002369', 'db':f'{sqlite_file_prefix}Adrenal_Gland{sqlite_file_suffix}.db'},
+    # 'Artery_Aorta': {'tissue_id': 'UBERON_0001496', 'db':f'{sqlite_file_prefix}Artery_Aorta{sqlite_file_suffix}.db'},
+    # 'Artery_Coronary': {'tissue_id': 'UBERON_0001621', 'db':f'{sqlite_file_prefix}Artery_Coronary{sqlite_file_suffix}.db'},
+    # 'Artery_Tibial': {'tissue_id': 'UBERON_0007610', 'db':f'{sqlite_file_prefix}Artery_Tibial{sqlite_file_suffix}.db'},
+    # 'Brain_Amygdala': {'tissue_id': 'UBERON_0001876', 'db':f'{sqlite_file_prefix}Brain_Amygdala{sqlite_file_suffix}.db'},
+    # 'Brain_Anterior_cingulate_cortex_BA24': {'tissue_id': 'UBERON_0009835', 'db':f'{sqlite_file_prefix}Brain_Anterior_cingulate_cortex_BA24{sqlite_file_suffix}.db'},
+    # 'Brain_Caudate_basal_ganglia': {'tissue_id': 'UBERON_0001873', 'db':f'{sqlite_file_prefix}Brain_Caudate_basal_ganglia{sqlite_file_suffix}.db'},
+    # 'Brain_Cerebellar_Hemisphere': {'tissue_id': 'UBERON_0002245', 'db':f'{sqlite_file_prefix}Brain_Cerebellar_Hemisphere{sqlite_file_suffix}.db'},
+    # 'Brain_Cerebellum': {'tissue_id': 'UBERON_0002037', 'db':f'{sqlite_file_prefix}Brain_Cerebellum{sqlite_file_suffix}.db'},
+    # 'Brain_Cortex': {'tissue_id': 'UBERON_0001870', 'db':f'{sqlite_file_prefix}Brain_Cortex{sqlite_file_suffix}.db'},
+    # 'Brain_Frontal_Cortex_BA9': {'tissue_id': 'UBERON_0009834', 'db':f'{sqlite_file_prefix}Brain_Frontal_Cortex_BA9{sqlite_file_suffix}.db'},
+    # 'Brain_Hippocampus': {'tissue_id': 'UBERON_0001954', 'db':f'{sqlite_file_prefix}Brain_Hippocampus{sqlite_file_suffix}.db'},
+    # 'Brain_Hypothalamus': {'tissue_id': 'UBERON_0001898', 'db':f'{sqlite_file_prefix}Brain_Hypothalamus{sqlite_file_suffix}.db'},
+    # 'Brain_Nucleus_accumbens_basal_ganglia': {'tissue_id': 'UBERON_0001882', 'db':f'{sqlite_file_prefix}Brain_Nucleus_accumbens_basal_ganglia{sqlite_file_suffix}.db'},
+    # 'Brain_Putamen_basal_ganglia': {'tissue_id': 'UBERON_0001874', 'db':f'{sqlite_file_prefix}Brain_Putamen_basal_ganglia{sqlite_file_suffix}.db'},
+    # 'Brain_Spinal_cord_cervical_c-1': {'tissue_id': 'UBERON_0006469', 'db':f'{sqlite_file_prefix}Brain_Spinal_cord_cervical_c-1{sqlite_file_suffix}.db'},
+    # 'Brain_Substantia_nigra': {'tissue_id': 'UBERON_0002038', 'db':f'{sqlite_file_prefix}Brain_Substantia_nigra{sqlite_file_suffix}.db'},
+    # 'Breast_Mammary_Tissue': {'tissue_id': 'UBERON_0008367', 'db':f'{sqlite_file_prefix}Breast_Mammary_Tissue{sqlite_file_suffix}.db'},
+    # 'Cells_Cultured_fibroblasts': {'tissue_id': 'EFO_0002009', 'db':f'{sqlite_file_prefix}Cells_Cultured_fibroblasts{sqlite_file_suffix}.db'},
+    # 'Cells_EBV-transformed_lymphocytes': {'tissue_id': 'EFO_0000572', 'db':f'{sqlite_file_prefix}Cells_EBV-transformed_lymphocytes{sqlite_file_suffix}.db'},
+    # 'Colon_Sigmoid': {'tissue_id': 'UBERON_0001159', 'db':f'{sqlite_file_prefix}Colon_Sigmoid{sqlite_file_suffix}.db'},
+    # 'Colon_Transverse': {'tissue_id': 'UBERON_0001157', 'db':f'{sqlite_file_prefix}Colon_Transverse{sqlite_file_suffix}.db'},
+    # 'Esophagus_Gastroesophageal_Junction': {'tissue_id': 'UBERON_0004550', 'db':f'{sqlite_file_prefix}Esophagus_Gastroesophageal_Junction{sqlite_file_suffix}.db'},
+    # 'Esophagus_Mucosa': {'tissue_id': 'UBERON_0006920', 'db':f'{sqlite_file_prefix}Esophagus_Mucosa{sqlite_file_suffix}.db'},
+    # 'Esophagus_Muscularis': {'tissue_id': 'UBERON_0004648', 'db':f'{sqlite_file_prefix}Esophagus_Muscularis{sqlite_file_suffix}.db'},
+    # 'Heart_Atrial_Appendage': {'tissue_id': 'UBERON_0006631', 'db':f'{sqlite_file_prefix}Heart_Atrial_Appendage{sqlite_file_suffix}.db'},
+    # 'Heart_Left_Ventricle': {'tissue_id': 'UBERON_0006566', 'db':f'{sqlite_file_prefix}Heart_Left_Ventricle{sqlite_file_suffix}.db'},
+    # 'Kidney_Cortex': {'tissue_id': 'UBERON_0001225', 'db':f'{sqlite_file_prefix}Kidney_Cortex{sqlite_file_suffix}.db'},
+    # 'Liver': {'tissue_id': 'UBERON_0001114', 'db':f'{sqlite_file_prefix}Liver{sqlite_file_suffix}.db'},
+    # 'Lung': {'tissue_id': 'UBERON_0008952', 'db':f'{sqlite_file_prefix}Lung{sqlite_file_suffix}.db'},
+    # 'Minor_Salivary_Gland': {'tissue_id': 'UBERON_0006330', 'db':f'{sqlite_file_prefix}Minor_Salivary_Gland{sqlite_file_suffix}.db'},
+    # 'Muscle_Skeletal': {'tissue_id': 'UBERON_0011907', 'db':f'{sqlite_file_prefix}Muscle_Skeletal{sqlite_file_suffix}.db'},
+    # 'Nerve_Tibial': {'tissue_id': 'UBERON_0001323', 'db':f'{sqlite_file_prefix}Nerve_Tibial{sqlite_file_suffix}.db'},
+    # 'Ovary': {'tissue_id': 'UBERON_0000992', 'db':f'{sqlite_file_prefix}Ovary{sqlite_file_suffix}.db'},
+    # 'Pancreas': {'tissue_id': 'UBERON_0001150', 'db':f'{sqlite_file_prefix}Pancreas{sqlite_file_suffix}.db'},
+    # 'Pituitary': {'tissue_id': 'UBERON_0000007', 'db':f'{sqlite_file_prefix}Pituitary{sqlite_file_suffix}.db'},
+    # 'Prostate': {'tissue_id': 'UBERON_0002367', 'db':f'{sqlite_file_prefix}Prostate{sqlite_file_suffix}.db'},
+    # 'Skin_Not_Sun_Exposed_Suprapubic': {'tissue_id': 'UBERON_0036149', 'db':f'{sqlite_file_prefix}Skin_Not_Sun_Exposed_Suprapubic{sqlite_file_suffix}.db'},
+    # 'Skin_Sun_Exposed_Lower_leg': {'tissue_id': 'UBERON_0004264', 'db':f'{sqlite_file_prefix}Skin_Sun_Exposed_Lower_leg{sqlite_file_suffix}.db'},
+    # 'Small_Intestine_Terminal_Ileum': {'tissue_id': 'UBERON_0001211', 'db':f'{sqlite_file_prefix}Small_Intestine_Terminal_Ileum{sqlite_file_suffix}.db'},
+    # 'Spleen': {'tissue_id': 'UBERON_0002106', 'db':f'{sqlite_file_prefix}Spleen{sqlite_file_suffix}.db'},
+    # 'Stomach': {'tissue_id': 'UBERON_0000945', 'db':f'{sqlite_file_prefix}Stomach{sqlite_file_suffix}.db'},
+    # 'Testis': {'tissue_id': 'UBERON_0000473', 'db':f'{sqlite_file_prefix}Testis{sqlite_file_suffix}.db'},
+    # 'Thyroid': {'tissue_id': 'UBERON_0002046', 'db':f'{sqlite_file_prefix}Thyroid{sqlite_file_suffix}.db'},
+    # 'Uterus': {'tissue_id': 'UBERON_0000995', 'db':f'{sqlite_file_prefix}Uterus{sqlite_file_suffix}.db'},
+    # 'Vagina': {'tissue_id': 'UBERON_0000996', 'db':f'{sqlite_file_prefix}Vagina{sqlite_file_suffix}.db'},
+    # 'Whole_Blood': {'tissue_id': 'UBERON_0013756', 'db':f'{sqlite_file_prefix}Whole_Blood{sqlite_file_suffix}.db'},
+    'Astro': {'reported': 'Astrocyte', 'db':f'{sqlite_file_prefix}Class_Astro{sqlite_file_suffix}.db'},
+    'EN': {'reported': 'Excitatory Neuron', 'db':f'{sqlite_file_prefix}Class_EN{sqlite_file_suffix}.db'},
+    'Endo': {'reported': 'Endothelial Cell', 'db':f'{sqlite_file_prefix}Class_Endo{sqlite_file_suffix}.db'},
+    'Immune': {'reported': 'Immune Cell', 'db':f'{sqlite_file_prefix}Class_Immune{sqlite_file_suffix}.db'},
+    'IN': {'reported': 'Inhibitory Neuron', 'db':f'{sqlite_file_prefix}Class_IN{sqlite_file_suffix}.db'},
+    'Mural': {'reported': 'Mural Cell', 'db':f'{sqlite_file_prefix}Class_Mural{sqlite_file_suffix}.db'},
+    'Oligo': {'reported': 'Oligodendrocyte', 'db':f'{sqlite_file_prefix}Class_Oligo{sqlite_file_suffix}.db'},
+    'OPC': {'reported': 'Oligodendrocyte Progenitor Cell', 'db':f'{sqlite_file_prefix}Class_OPC{sqlite_file_suffix}.db'},
+    'snBulk': {'reported': 'snBulk', 'db':f'{sqlite_file_prefix}snBulk{sqlite_file_suffix}.db'},
+    'Adaptive': {'reported': 'Adaptive Immune Cell', 'db':f'{sqlite_file_prefix}Subclass_Adaptive{sqlite_file_suffix}.db'},
+    'EN_L2_3_IT': {'reported': 'Layer 2-3 Intratelencephalic Excitatory Neuron', 'db':f'{sqlite_file_prefix}Subclass_EN_L2_3_IT{sqlite_file_suffix}.db'},
+    'EN_L3_5_IT_1': {'reported': 'Layer 3-5 Intratelencephalic Excitatory Neuron 1', 'db':f'{sqlite_file_prefix}Subclass_EN_L3_5_IT_1{sqlite_file_suffix}.db'},
+    'EN_L3_5_IT_2': {'reported': 'Layer 3-5 Intratelencephalic Excitatory Neuron 2', 'db':f'{sqlite_file_prefix}Subclass_EN_L3_5_IT_2{sqlite_file_suffix}.db'},
+    'EN_L3_5_IT_3': {'reported': 'Layer 3-5 Intratelencephalic Excitatory Neuron 3', 'db':f'{sqlite_file_prefix}Subclass_EN_L3_5_IT_3{sqlite_file_suffix}.db'},
+    'EN_L5_6_NP': {'reported': 'Layer 5-6 Near-Projecting Excitatory Neuron', 'db':f'{sqlite_file_prefix}Subclass_EN_L5_6_NP{sqlite_file_suffix}.db'},
+    # 'EN_L5_ET': {'reported': 'Layer 5 Extratelencephalic Excitatory Neuron', 'db':f'{sqlite_file_prefix}Subclass_EN_L5_ET{sqlite_file_suffix}.db'},
+    'EN_L6_CT': {'reported': 'Layer 6 Corticothalamic Excitatory Neuron', 'db':f'{sqlite_file_prefix}Subclass_EN_L6_CT{sqlite_file_suffix}.db'},
+    'EN_L6_IT_1': {'reported': 'Layer 6 Intratelencephalic Excitatory Neuron 1', 'db':f'{sqlite_file_prefix}Subclass_EN_L6_IT_1{sqlite_file_suffix}.db'},
+    'EN_L6_IT_2': {'reported': 'Layer 6 Intratelencephalic Excitatory Neuron 2', 'db':f'{sqlite_file_prefix}Subclass_EN_L6_IT_2{sqlite_file_suffix}.db'},
+    'EN_L6B': {'reported': 'Layer 6B Excitatory Neuron', 'db':f'{sqlite_file_prefix}Subclass_EN_L6B{sqlite_file_suffix}.db'},
+    'IN_ADARB2': {'reported': 'ADARB2 Inhibitory Neuron', 'db':f'{sqlite_file_prefix}Subclass_IN_ADARB2{sqlite_file_suffix}.db'},
+    'IN_LAMP5_LHX6': {'reported': 'Ivy cell (LAMP5 LHX6 Inhibitory Neuron)', 'db':f'{sqlite_file_prefix}Subclass_IN_LAMP5_LHX6{sqlite_file_suffix}.db'},
+    'IN_LAMP5_RELN': {'reported': 'Neurogliaform cell (LAMP5 RELN Inhibitory Neuron)', 'db':f'{sqlite_file_prefix}Subclass_IN_LAMP5_RELN{sqlite_file_suffix}.db'},
+    'IN_PVALB_CHC': {'reported': 'Chandelier Cell (PVALB CHC Inhibitory Neuron)', 'db':f'{sqlite_file_prefix}Subclass_IN_PVALB_CHC{sqlite_file_suffix}.db'},
+    'IN_PVALB': {'reported': 'Basket Cell (PVALB Inhibitory Neuron)', 'db':f'{sqlite_file_prefix}Subclass_IN_PVALB{sqlite_file_suffix}.db'},
+    'IN_SST': {'reported': 'Martinotti and Non-Martinotti cell (SST Inhibitory Neuron)', 'db':f'{sqlite_file_prefix}Subclass_IN_SST{sqlite_file_suffix}.db'},
+    'IN_VIP': {'reported': 'VIP Inhibitory Neuron', 'db':f'{sqlite_file_prefix}Subclass_IN_VIP{sqlite_file_suffix}.db'},
+    'MG': {'reported': 'Microglia', 'db':f'{sqlite_file_prefix}Subclass_MG{sqlite_file_suffix}.db'},
+    'PC': {'reported': 'Pericyte', 'db':f'{sqlite_file_prefix}Subclass_PC{sqlite_file_suffix}.db'},
+    'PVM': {'reported': 'Perivascular Macrophage', 'db':f'{sqlite_file_prefix}Subclass_PVM{sqlite_file_suffix}.db'},
+    # 'SMC': {'reported': 'Smooth Muscle Cell', 'db':f'{sqlite_file_prefix}Subclass_SMC{sqlite_file_suffix}.db'},
+    'VLMC': {'reported': 'Vascular Leptomeningeal Cell', 'db':f'{sqlite_file_prefix}Subclass_VLMC{sqlite_file_suffix}.db'},
 }
 
 
@@ -168,10 +200,14 @@ def get_rsid_coords(sqlite_kb_conn:sqlite3.Connection,rsids_list:list):
             # rsid_list[rsid] = variants_coords[rsid]
 
 
-def get_dataset(pmid:int, tissue_id:str, name:str) -> Dataset:
+def get_dataset(pmid:int, tissue_id:str, reported_cell_tissue:str, name:str) -> Dataset:
     ''' Fetch the corresponding Dataset from the database '''
     try:
-        dataset = Dataset.objects.get(publication__pmid=pmid, tissue__id=tissue_id, name__icontains=name)
+        dataset = None
+        if tissue_id:
+            dataset = Dataset.objects.get(publication__pmid=pmid, tissue__id=tissue_id, name__icontains=name)
+        elif reported_cell_tissue:
+            dataset = Dataset.objects.get(publication__pmid=pmid, reported_cell_tissue=reported_cell_tissue, name__icontains=name)
         return dataset
     except Dataset.DoesNotExist:
         print(f"Can't find the dataset with PMID:{pmid} and Tissue ID '{tissue_id}'")
@@ -211,6 +247,17 @@ def get_genetic_score_data(sqlite_cursor:sqlite3.Cursor) -> dict:
         new_variant = { 'rsid': rsid, 'varid': varid, 'ref_allele': ref_allele, 'eff_allele': eff_allele, 'weight': weight}
         data[gene].append(new_variant)
     return data
+# def get_genetic_score_data(sqlite_cursor:sqlite3.Cursor) -> dict:
+#     ''' Build and execute the SQL query to fetch the genetic score variant information from the SQLite database. '''
+#     data = {}
+#     qcursor = sqlite_cursor.execute(f"SELECT rsid,ref_allele, eff_allele, weight, gene FROM weights order by gene;")
+#     for row in qcursor:
+#         rsid, ref_allele, eff_allele, weight, gene = row
+#         if gene not in data.keys():
+#             data[gene] = []
+#         new_variant = { 'rsid': rsid, 'varid': None, 'ref_allele': ref_allele, 'eff_allele': eff_allele, 'weight': weight}
+#         data[gene].append(new_variant)
+#     return data
 
 
 def check_rsid_is_in_kb(sqlite_kb_conn:sqlite3.Connection,rsid:str) -> sqlite3.Cursor:
@@ -264,6 +311,7 @@ def write_header(filehandle:io.TextIOWrapper, score:Score, dataset:Dataset):
             #pgs_name=OID21306
             #trait_type=proteomics
             #measurement_tissue=plasma
+            #measurement_cell_type=lymphocyte (CL_0000542)
             #measurement_platform=Olink Explore
             #trait_mapped=Calbindin (P05937)
             #trait_reported=Calbindin
@@ -324,12 +372,22 @@ def run():
 
         # 2 - Fetch scores and dataset
         print("  - Get dataset")
-        dataset = get_dataset(pmid,datasets_list[dataset_label]['tissue_id'],ds_name)
-        print(f"    -> Dataset {dataset.id}")
-        tissue_label = dataset.tissue.label.replace(' ','_').replace("'","_")
-        # NOTE: Need to change it for each export in the future
-        final_filename = f'{dataset.id}_AGEMdb_{tissue_label}_GTExV8_EUR'
-
+        if 'tissue_id' in datasets_list[dataset_label].keys():
+            dataset = get_dataset(pmid,datasets_list[dataset_label]['tissue_id'],None,ds_name)
+            print(f"    -> Dataset {dataset.id}")
+            tissue_label = dataset.tissue.label.replace(' ','_').replace("'","_")
+            # NOTE: Need to change it for each export in the future
+            final_filename = f'{dataset.id}_AGEMdb_{tissue_label}_GTExV8_EUR'
+        elif 'reported' in datasets_list[dataset_label].keys():
+            dataset = get_dataset(pmid,None,datasets_list[dataset_label]['reported'],ds_name)
+            print(f"    -> Dataset {dataset.id}")
+            if dataset.cell:
+                tissue_label = dataset.cell.label
+            else:
+                tissue_label = dataset.reported_cell_tissue
+            # NOTE: Need to change it for each export in the future
+            final_filename = f'{dataset.id}_PsychAD_{tissue_label}{ds_name}'
+            final_filename = final_filename.replace(' - ','_').replace(' ','_').replace("'","_").replace("/","-")
         sqlite_connection = sqlite3.connect(sqlite_file)
         sqlite_cursor = sqlite_connection.cursor()
 
