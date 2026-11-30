@@ -1,5 +1,6 @@
 import pandas as pd
 import logging
+import re
 from imports.omicspred.models.cohort import CohortData
 from imports.omicspred.models.dataset import DatasetData
 from imports.omicspred.models.metric import MetricData
@@ -203,7 +204,8 @@ class ScoreSpreadSheet(SpreadSheet):
             platform_master = None
             platform = None
             platform_type = None
-            tissue = ''
+            tissue = None
+            reported_cell_tissue = None
             molecular_trait = {}
             # Loop throught the columns
             for col, val in score_info.items():
@@ -220,14 +222,24 @@ class ScoreSpreadSheet(SpreadSheet):
                             molecular_trait['name'] = val
                         elif f == 'trait_reported_id':
                             molecular_trait['id'] = val
-                    # Add Tissue
-                    elif m == 'EFO' and f == 'id':
+                     # Add Cell
+                    elif m == 'Dataset' and f == 'reported_cell_tissue':
+                        if val != '':
+                            reported_cell_tissue = val
+                    # Add Cell/Tissue
+                    elif m == 'Tissue' and f == 'id':
                         if val in self.tissues.keys():
                             tissue = self.tissues[val]
                         else:
                             tissue = TissueData(val)
                             tissue.fetch_tissue_information()
                             self.tissues[val] = tissue
+                     # Add Cell/Tissue type
+                    elif m == 'Tissue' and f == 'type':
+                        tissue.add_type(val)
+                        if val in self.tissues.keys():
+                            tissue = self.tissues[val]
+                            self.tissues[tissue.id] = tissue
                     # Add Platform Master
                     elif m == 'PlatformMaster' and f == 'name':
                         if val in self.platform_types.keys():
@@ -281,6 +293,13 @@ class ScoreSpreadSheet(SpreadSheet):
             dataset_tag_suffix = tissue.id
             dataset_name_suffix = tissue.label
 
+            # Add number to the cell/tissue(cf PsychAD cell types)
+            if re.search(r'\s\d$', reported_cell_tissue):
+                reported_cell_tissue_content = reported_cell_tissue.split(' ')
+                type_number = reported_cell_tissue_content[-1]
+                dataset_tag_suffix += f'_{type_number}'
+                dataset_name_suffix += f'_{type_number}'
+
             # ############ TEMP (for ARIC imports) ############ TODO -> to remove
             # if score_name.endswith('_AA') or score_name.endswith('_EA'):
             #     score_components = score_name.rsplit('_', 1)
@@ -288,10 +307,10 @@ class ScoreSpreadSheet(SpreadSheet):
             #     dataset_name_suffix = score_components[1]
             # #################################################
 
-            if score_name.endswith('_AFR') or score_name.endswith('_EUR'):
-                score_components = score_name.rsplit('_', 1)
-                dataset_tag_suffix += '_'+score_components[1]
-                dataset_name_suffix += ' - '+score_components[1]
+            if score_name.endswith('_AFR') or score_name.endswith('_EUR') or score_name.endswith('_AMR'):
+                score_components = score_name.rsplit('_')
+                dataset_tag_suffix += '_'+score_components[-1]
+                dataset_name_suffix += ' - '+score_components[-1]
             #################################################
 
             # publication_tag = self.publication.pmid if self.publication.pmid else self.publication.firstauthor
@@ -305,7 +324,7 @@ class ScoreSpreadSheet(SpreadSheet):
                 if self.dataset_prefix != '':
                     dataset_name = self.dataset_prefix+' '
                 dataset_name += dataset_name_suffix
-                dataset = DatasetData(self.publication,platform,tissue,platform_type,self.species,self.license,dataset_methods,dataset_name)
+                dataset = DatasetData(self.publication,platform,tissue,reported_cell_tissue,platform_type,self.species,self.license,dataset_methods,dataset_name)
             self.datasets[dataset_tag] = dataset
             # print(f"  - Dataset id: {dataset_tag}")
 
@@ -332,6 +351,7 @@ class SamplePerformanceSpreadSheet(SpreadSheet):
         metric_types = {
             'r score': 'R2',
             'Rho score': 'Rho',
+            'p-value': 'R2',
             "Pearson's correlation__p-value": 'R2',
             "Spearman's rank correlation__p-value": 'Rho',
             "mse": 'MSE',
@@ -393,12 +413,22 @@ class SamplePerformanceSpreadSheet(SpreadSheet):
                                         metric_data[metric_type] = { 'name': metric_type, f : metric_value }
                             # Common metrics
                             elif col_label in metric_types_keys:
-                                if val and str(val) != '':
+                                if val != None and str(val) != '':
                                     metric_type = metric_types[col_label]
-                                    metric_data[metric_type] = { 'name': metric_type, f : val }
+                                    if metric_type in metric_data.keys():
+                                        metric_data[metric_type]['name'] = metric_type
+                                        metric_data[metric_type][f] = val
+                                    else:
+                                        metric_data[metric_type] = { 'name': metric_type, f : val }
                         elif f == 'pvalue':
-                            # Use metric_type from the estimate in the previous loop iteration
-                            metric_data[metric_type][f] = val
+                            if col_label in metric_types_keys:
+                                if val != None and str(val) != '':
+                                    metric_type = metric_types[col_label]
+                                    if metric_type in metric_data.keys():
+                                        metric_data[metric_type]['name'] = metric_type
+                                        metric_data[metric_type][f] = val
+                                    else:
+                                        metric_data[metric_type] = {f: val}
 
             # Sample
             sample = SampleData(sample_data)

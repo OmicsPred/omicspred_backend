@@ -3,7 +3,7 @@ servers:
   - url: https://rest.omicspred.org
 info:
   title: 'OmicsPred REST API'
-  version: '1.2.2'
+  version: '1.2.3'
   description: |
     Programmatic access to the OmicsPred metadata.
 
@@ -68,6 +68,9 @@ info:
 
     <a id="changelog">REST API version changelog</a>
     <div id="content_changelog">
+
+      * <span class="badge badge-pill">1.2.3</span> - December 2026:
+        * New field **reported_cell_tissue**  in the Dataset schemas (`/api/dataset/` endpoints), containing the author-reported tissue or cell type.
 
       * <span class="badge badge-pill">1.2.2</span> - October 2026:
         * New field **study_url** in the Dataset schemas (`/api/dataset/` endpoints), containing the URL of the study.
@@ -156,9 +159,9 @@ tags:
     description: "Dataset metadata (name, publication, platform, samples, ...)"
   - name: "Platform endpoints"
     description: "Platform metadata (name, type, version, technique, ...)"
-  - name: "Tissue endpoints"
-    description: "Tissue ontology information (name, label, description, ...)"
-  - name: "Sample/Cohort endpoints"
+  - name: "Cell & Tissue endpoints"
+    description: "Cell & tissue ontology information (name, label, description, ...)"
+  - name: "Sample & Cohort endpoints"
     description: Sample metadata (number of individuals, ancestry, cohorts)
   - name: "Omics endpoints"
     description: "Omics metadata (metabolomics, proteomics, transcriptomics, ...)"
@@ -309,6 +312,10 @@ components:
           type: string
           description: "The type of training window used for the variants"
           example: "Genome-wide"
+        reported_cell_tissue:
+          type: string
+          description: "The author-reported cell type or tissue."
+          example: "Adipose_Subcutaneous"
         tissue:
           $ref: '#/components/schemas/Tissue'
         samples_training:
@@ -1300,7 +1307,7 @@ components:
     # Tissue #
     Tissue:
       type: object
-      description: "Structure containing information about a Tissue. Mainly extracted from the EMBL-EBI Ontology Lookup Service (OLS)."
+      description: "Structure containing information about a mapped cell or tissue ontology term. Mainly extracted from the EMBL-EBI Ontology Lookup Service (OLS)."
       properties:
         id:
           type: string
@@ -1308,11 +1315,11 @@ components:
           example: "'UBERON_0001969"
         label:
           type: string
-          description: "Tissue label/name"
+          description: "Cell or tissue label/name"
           example: "blood plasma"
         description:
           type: string
-          description: "Detailed description of the trait."
+          description: "Detailed description of the cell/tissue."
           example: "The liquid component of blood, in which erythrocytes are suspended.."
         url:
           type: string
@@ -1320,7 +1327,7 @@ components:
           example: "http://purl.obolibrary.org/obo/UBERON_0001969"
         type:
           type: string
-          description: "Type of trait"
+          description: "Type of trait (cell, tissue)"
           example: "tissue"
 
     TissueScoresCount:
@@ -1331,7 +1338,7 @@ components:
           properties:
             scores_count:
               type: integer
-              description: "Number of scores linked to the tissue."
+              description: "Number of scores linked to the cell/tissue."
               example: 10
 
 
@@ -1464,16 +1471,18 @@ components:
       name: tissue_id
       in: query
       required: false
-      description: A tissue ID - *optional*
+      description: A cell/tissue ID - *optional*
       schema:
         type: string
       examples:
         cohort_sel:
-          summary: Select an example or type a tissue ID - click on 'Try it out' first
+          summary: Select an example or type a cell/tissue ID - click on 'Try it out' first
         UBERON_0001969:
           value: 'UBERON_0001969'
         BTO_0000133:
           value: 'BTO_0000133'
+        CL_0000738:
+          value: 'CL_0000738'
   responses:
     4XX:
       content:
@@ -1486,11 +1495,11 @@ components:
 
 paths:
 
-  ## Sample/Cohort endpoints ##
+  ## Sample & Cohort endpoints ##
   /api/cohort/all:
     get:
       tags:
-        - "Sample/Cohort endpoints"
+        - "Sample & Cohort endpoints"
       operationId: getAllCohorts
       description: |
         Retrieve all Cohorts, including for each of them:
@@ -1530,7 +1539,7 @@ paths:
   /api/cohort/{cohort}:
     get:
       tags:
-        - "Sample/Cohort endpoints"
+        - "Sample & Cohort endpoints"
       operationId: getCohort
       description: |
         Retrieve a Cohorts, including :
@@ -1570,7 +1579,7 @@ paths:
   /api/sample/all:
     get:
       tags:
-        - "Sample/Cohort endpoints"
+        - "Sample & Cohort endpoints"
       operationId: getAllSamples
       description: | 
         Retrieve all the Samples, including for each of them:
@@ -2039,7 +2048,7 @@ paths:
           * Dataset ID and name
           * Platform version
           * Publication information
-          * Tissue information
+          * Cell/tissue information
           * Ancestry distribution
           * Performance Metrics data
           * Reported Molecular Trait
@@ -2121,7 +2130,7 @@ paths:
           * Dataset ID and name
           * Platform version
           * Publication information
-          * Tissue information
+          * Cell/tissue information
           * Ancestry distribution
           * Performance Metrics data
           * Linked genes
@@ -2209,7 +2218,7 @@ paths:
           * Dataset ID and name
           * Platform version
           * Publication information
-          * Tissue information
+          * Cell/tissue information
           * Ancestry distribution
           * Performance Metrics data
           * Linked genes
@@ -2321,7 +2330,7 @@ paths:
           * Publication information
           * Sample information (including the associated cohort(s))
           * Platform information
-          * Tissue information
+          * Cell/tissue information
           * Performance Metric(s)
 
         Example of request:
@@ -2374,7 +2383,7 @@ paths:
           * Publication information
           * Sample information (including the associated cohort(s))
           * Platform information
-          * Tissue information
+          * Cell/tissue information
           * Performance Metric(s)
 
         Examples of request:
@@ -2433,7 +2442,7 @@ paths:
           * Publication title, journal, date and authors
           * Associated Dataset(s):
             * Platform
-            * Biological tissue
+            * Biological cell/tissue
             * Sample training information
             * Sample validation information
             * URLs to the data files
@@ -2501,7 +2510,7 @@ paths:
           * Publication title, journal, date and authors
           * Associated Dataset(s):
             * Platform
-            * Biological tissue
+            * Biological cell/tissue
             * Sample training information
             * Sample validation information
             * URLs to the data files
@@ -2548,7 +2557,7 @@ paths:
           * Publication title, journal, date and authors
           * Associated Dataset(s):
             * Platform
-            * Biological tissue
+            * Biological cell/tissue
             * Sample training information
             * Sample validation information
             * URLs to the data files
@@ -2609,7 +2618,7 @@ paths:
   #         * Dataset ID and name
   #         * Publication information
   #         * Platform information
-  #         * Tissue information
+  #         * Cell/Tissue information
   #         * Reported molecular trait(s)
   #         * Mapped molecular trait(s): Gene(s), Transcript(s), Protein(s) and Metabolite(s)
   #         * Variants number
@@ -2697,7 +2706,7 @@ paths:
           * Dataset ID and name
           * Publication information
           * Platform information
-          * Tissue information
+          * Mapped cell/tissue information
           * Reported molecular trait(s)
           * Mapped molecular trait(s): Gene(s), Transcript(s), Protein(s) and Metabolite(s)
             * with pathways **[** only when the parameter **include_pathway** is set to **1** **]**
@@ -2752,7 +2761,7 @@ paths:
           * Dataset ID and name
           * Publication information
           * Platform information
-          * Tissue information
+          * Mapped cell/tissue information
           * Reported molecular trait(s)
           * Mapped molecular trait(s): Gene(s), Transcript(s), Protein(s) and Metabolite(s)
           * Variants number
@@ -2839,7 +2848,7 @@ paths:
           * Dataset ID and name
           * Publication information
           * Platform information
-          * Tissue information
+          * Mapped cell/tissue information
           * Reported molecular trait(s)
           * Mapped molecular trait(s): Gene(s), Transcript(s), Protein(s) and Metabolite(s)
           * Variants number
@@ -2913,7 +2922,7 @@ paths:
           * Dataset ID and name
           * Publication information
           * Platform information
-          * Tissue information
+          * Mapped cell/tissue information
           * Reported molecular trait(s)
           * Mapped molecular trait(s): Gene(s), Transcript(s), Protein(s) and Metabolite(s)
           * Variants number
@@ -3032,7 +3041,8 @@ paths:
           * Number of Genetic Scores
           * Method used to develop the scores
           * Training window used to select the variants
-          * Tissue information
+          * Reported cell/tissue name
+          * Mapped cell/tissue information
           * Training Samples and Cohorts
           * Validation Samples and Cohorts (if available)
           * URLs to the data files
@@ -3078,7 +3088,8 @@ paths:
           * Number of Genetic Scores
           * Method used to develop the scores
           * Training window used to select the variants
-          * Tissue information
+          * Reported cell/tissue name
+          * Mapped cell/tissue information
           * Training Samples and Cohorts
           * Validation Samples and Cohorts (if available)
           * URLs to the data files
@@ -3121,7 +3132,8 @@ paths:
           * Number of Genetic Scores
           * Method used to develop the scores
           * Training window used to select the variants
-          * Tissue information
+          * Reported cell/tissue name & Cohort endpoints
+          * Mapped cell/tissue information
           * Training Samples and Cohorts
           * Validation Samples and Cohorts (if available)
           * URLs to the data files
@@ -3159,18 +3171,18 @@ paths:
           $ref: '#/components/responses/4XX'
 
 
-  ## Tissue endpoints ##
+  ## Cell & Tissue endpoints ##
   /api/tissue/all:
     get:
       tags:
-        - "Tissue endpoints"
-      operationId: getAllTissues
+        - "Cell & Tissue endpoints"
+      operationId: getAllCellsTissues
       description: |
-        Retrieve all the Tissues in OmicsPred, including for each of them:
-          * Tissue ontology ID and label
+        Retrieve all the Cells & Tissues in OmicsPred, including for each of them:
+          * Cell or tissue ontology ID and label
           * Description
           * URL to ontology record
-          * Type (e.g. tissue)
+          * Type (e.g. cell, tissue)
           * Number of Genetic Scores
 
         Examples of request:
@@ -3187,12 +3199,12 @@ paths:
                   - $ref: '#/components/schemas/Pagination'
                 properties:
                   results:
-                    description: "List all the Tissues"
+                    description: "List all the Cells & Tissues"
                     type: array
                     items:
                       $ref: '#/components/schemas/TissueScoresCount'
           description: |
-            List all the Tissues in OmicsPred
+            List all the Cells & Tissues in OmicsPred
 
             ---
 
@@ -3203,14 +3215,14 @@ paths:
   /api/tissue/{tissue_id}:
     get:
       tags:
-        - "Tissue endpoints"
-      operationId: getTissue
+        - "Cell & Tissue endpoints"
+      operationId: getCellTissue
       description: |
-        Retrieve the Tissue information, including:
-          * Tissue ontology ID and label
+        Retrieve the Cell/tissue information, including:
+          * Cell or tissue ontology ID and label
           * Description
           * URL to ontology record
-          * Type (e.g. tissue)
+          * Type (e.g. cell, tissue)
           * Number of Genetic Scores
 
         Examples of request:
@@ -3222,7 +3234,7 @@ paths:
         - name: tissue_id
           in: path
           required: true
-          description: 'Tissue ID or tissue label'
+          description: 'Cell/tissue ID or cell/tissue label'
           examples:
             "UBERON_0001969":
               value: 'UBERON_0001969'
@@ -3236,7 +3248,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TissueScoresCount'
-          description: 'Tissue ontology information'
+          description: 'Cell or tissue ontology information'
         '4XX':
           $ref: '#/components/responses/4XX'
 
@@ -3499,8 +3511,8 @@ paths:
                         example: 361280
                       tissues:
                         type: number
-                        description: "Number of Tissues in OmicsPred"
-                        example: 52
+                        description: "Number of Cells and Tissues in OmicsPred"
+                        example: 80
           description: 'Diverse information about the project, such as REST API version, data counts, ...'
         '4XX':
           $ref: '#/components/responses/4XX'

@@ -13,26 +13,26 @@ slash = '/?'
 url_prefix = 'api'
 
 rest_urls = {
-    'cohort':               f'{url_prefix}/cohort/',
-    'dataset':              f'{url_prefix}/dataset/',
-    'external_source':      f'{url_prefix}/external_source/',
-    'gene':                 f'{url_prefix}/gene/',
-    'info':                 f'{url_prefix}/info',
-    'metabolite':           f'{url_prefix}/metabolite/',
-    'metabolomics':         f'{url_prefix}/metabolomics/',
-    'pathway':              f'{url_prefix}/pathway/',
-    'phenotype':            f'{url_prefix}/phenotype/',
-    'phenotype_old':        f'{url_prefix}/phenotype_old/',
-    'platform':             f'{url_prefix}/platform/',
-    'plot':                 f'{url_prefix}/plot/',
-    'performance':          f'{url_prefix}/performance/',
-    'protein':              f'{url_prefix}/protein/',
-    'proteomics':           f'{url_prefix}/proteomics/',
-    'publication':          f'{url_prefix}/publication/',
-    'sample':               f'{url_prefix}/sample/',
-    'score':                f'{url_prefix}/score/',
-    'tissue':               f'{url_prefix}/tissue/',
-    'transcriptomics':      f'{url_prefix}/transcriptomics/'
+    'cell_tissue':      f'{url_prefix}/tissue/',
+    'cohort':           f'{url_prefix}/cohort/',
+    'dataset':          f'{url_prefix}/dataset/',
+    'external_source':  f'{url_prefix}/external_source/',
+    'gene':             f'{url_prefix}/gene/',
+    'info':             f'{url_prefix}/info',
+    'metabolite':       f'{url_prefix}/metabolite/',
+    'metabolomics':     f'{url_prefix}/metabolomics/',
+    'pathway':          f'{url_prefix}/pathway/',
+    'phenotype':        f'{url_prefix}/phenotype/',
+    'phenotype_old':    f'{url_prefix}/phenotype_old/',
+    'platform':         f'{url_prefix}/platform/',
+    'plot':             f'{url_prefix}/plot/',
+    'performance':      f'{url_prefix}/performance/',
+    'protein':          f'{url_prefix}/protein/',
+    'proteomics':       f'{url_prefix}/proteomics/',
+    'publication':      f'{url_prefix}/publication/',
+    'sample':           f'{url_prefix}/sample/',
+    'score':            f'{url_prefix}/score/',
+    'transcriptomics':  f'{url_prefix}/transcriptomics/'
 }
 
 urlpatterns = [
@@ -83,9 +83,9 @@ urlpatterns = [
     # Platform
     re_path(r'^'+rest_urls['platform']+'all'+slash, cache_page(cache_time)(RestListPlatforms.as_view()), name="getAllPlatforms"),
     re_path(r'^'+rest_urls['platform']+'(?P<platform>[^/]+)'+slash, RestPlatform.as_view(), name="getPlatform"),
-    # Tissue
-    re_path(r'^'+rest_urls['tissue']+'all'+slash, cache_page(cache_time)(RestListTissues.as_view()), name="getAllTissues"),
-    re_path(r'^'+rest_urls['tissue']+'(?P<tissue>[^/]+)'+slash, RestTissue.as_view(), name="getTissue"),
+    # Cell & Tissue
+    re_path(r'^'+rest_urls['cell_tissue']+'all'+slash, cache_page(cache_time)(RestListCellsTissues.as_view()), name="getAllCellsTissues"),
+    re_path(r'^'+rest_urls['cell_tissue']+'(?P<tissue>[^/]+)'+slash, RestCellTissue.as_view(), name="getCellTissue"),
     # Phenotype
     re_path(r'^'+rest_urls['phenotype']+'all'+slash, RestListPhenotypes.as_view(), name="getAllPhenotypes"),
     re_path(r'^'+rest_urls['phenotype']+'(?P<phenotype_id>[^/]+)'+slash, RestPhenotype.as_view(), name="getPhenotype"),

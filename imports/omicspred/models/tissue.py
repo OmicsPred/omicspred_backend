@@ -13,7 +13,9 @@ class TissueData(GenericData):
     def __init__(self,id:str):
         GenericData.__init__(self)
         self.id = id
-        self.data['type'] = 'tissue'
+
+    def add_type(self,data_type:str):
+        self.data['type'] = data_type
 
     def fetch_tissue_information(self):
         # tissue_id = self.id.replace('_',':')

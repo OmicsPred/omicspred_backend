@@ -1,4 +1,7 @@
+import operator
+from functools import reduce
 from django.db import IntegrityError, transaction
+from django.db.models import Q
 import logging
 from imports.generic_model import GenericData
 from omicspred.models import Dataset, Species
@@ -17,7 +20,8 @@ class DatasetData(GenericData):
         'Metabolomics': 'metabolite'
     }
 
-    def __init__(self, publication:PublicationData, platform:PlatformData, tissue:TissueData,
+    def __init__(self, publication:PublicationData, platform:PlatformData, 
+                 tissue:TissueData, reported_cell_tissue: str,
                  data_type:str, species:Species, license:str, dataset_methods:set, name:str=None):
         GenericData.__init__(self)
         self.publication = publication
@@ -32,6 +36,7 @@ class DatasetData(GenericData):
         self.data['omics_count'] = 1
         self.data['species'] = species
         self.data['license'] = license
+        self.data['reported_cell_tissue'] = reported_cell_tissue
         if dataset_methods:
             self.data['method_name'] = ','.join(dataset_methods)
 
@@ -45,24 +50,19 @@ class DatasetData(GenericData):
         Check if a Dataset model already exists.
         Return type: Dataset object (omicspred.models) or None
         '''
+        filters_list = [
+            Q(publication__pmid=self.publication.pmid),
+            Q(platform__name=self.platform.name),
+            Q(platform__version=self.platform.version),
+            Q(tissue__label=self.tissue.label),
+            Q(scores_count=self.data['scores_count'])
+        ]
+# reduce(operator.and_,filters_list)
+
         try:
             if self.name:
-                dataset = Dataset.objects.get(
-                    name__iexact=self.data['name'],
-                    publication__pmid = self.publication.pmid,
-                    platform__name = self.platform.name,
-                    platform__version = self.platform.version,
-                    tissue__label = self.tissue.label,
-                    scores_count = self.data['scores_count']
-                )
-            else:
-                dataset = Dataset.objects.get(
-                    publication__pmid = self.publication.pmid,
-                    platform__name = self.platform.name,
-                    platform__version = self.platform.version,
-                    tissue__label = self.tissue.label,
-                    scores_count = self.data['scores_count']
-                )
+                filters_list.append(Q(name__iexact=self.name))
+            dataset = Dataset.objects.get(reduce(operator.and_,filters_list))
             self.model = dataset
             # ! WARNING might need to check the samples as well
         except Dataset.DoesNotExist:

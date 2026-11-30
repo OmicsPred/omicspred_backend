@@ -176,11 +176,11 @@ class RestScoreSearch(generics.ListAPIView):
             # queryset = queryset.filter(Q(score_performance__sample__cohorts__name_short__iexact=cohort_validation),~Q(score_performance__eval_type='T')).prefetch_related(*related_dict['score_search_cohort'])
             params += 1
 
-        # Search by Tissue ID
+        # Search by Tissue/Cell ID
         tissue_id = normalize_query_param(request_obj,'tissue_id')
         if tissue_id and tissue_id is not None:
             tissue_id = tissue_id.upper().replace(':','_')
-            queryset = queryset.filter(dataset__tissue__id__iexact=tissue_id)
+            queryset = queryset.filter(dataset__tissue__id__exact=tissue_id)
             params += 1
 
         # Filter data - FOR PRIVATE USE CASE
@@ -192,7 +192,7 @@ class RestScoreSearch(generics.ListAPIView):
                 dataset_num = get_dataset_num(filter_term)
                 query_filter_list.append(Q(dataset__num=dataset_num))
             opp_id = normalize_query_param(request_obj,'opp_id')
-            if (not opp_id or opp_id == None) and len(filter_term) == opp_length and filter_term.upper().startswith(opp_prefix):
+            if (not opp_id or opp_id == None) and len(filter_term) == OPP_LENGTH and filter_term.upper().startswith(OPP_PREFIX):
                 publication_num = get_publication_num(filter_term)
                 query_filter_list.append(Q(dataset__publication__num=publication_num))
             platform = normalize_query_param(request_obj,'platform')

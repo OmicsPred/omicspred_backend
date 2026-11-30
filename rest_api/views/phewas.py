@@ -12,7 +12,7 @@ class RestListScorePheWAS(generics.ListAPIView):
 
         # Table filter data - FOR PRIVATE USE CASE
         table_filter = normalize_query_param(self.request,'table_filter')
-        queryset = filter_data(queryset, table_filter)
+        queryset = filter_data(queryset, table_filter,'phewas')
 
         # Filter data - FOR PRIVATE USE CASE
         filter_term = normalize_query_param(self.request,'filter')
@@ -97,11 +97,6 @@ class RestScorePheWASSearch(generics.ListAPIView):
         if phenotype_id and phenotype_id is not None:
             queryset = queryset.filter(phenotypes__id=phenotype_id)
             params += 1
-
-        # table_filter = normalize_query_param(request,'table_filter')
-        # if table_filter and table_filter is not None:
-        #     queryset = filter_data(queryset, table_filter)
-        #     params += 1
 
         # Filter data - FOR PRIVATE USE CASE
         filter_term = normalize_query_param(self.request,'filter')

@@ -4,7 +4,6 @@ import csv
 import sqlite3
 import shutil
 from omicspred.models import *
-from exports.config import sqlite_default_values
 
 
 class SqliteExport:
@@ -73,12 +72,14 @@ class SqliteExport:
     }
 
 
-    def __init__(self, opp_id:str, sqlite_dir:str, scoring_files_dir:str, datasets: list, use_different_id_as_gene:bool, insert_block_max:int=100):
+    def __init__(self, opp_id:str, sqlite_dir:str, scoring_files_dir:str, datasets: list, use_different_id_as_gene:bool, sqlite_default_values:dict, has_rho:bool, insert_block_max:int=100):
         self.opp_id = opp_id
         self.sqlite_dir = sqlite_dir
         self.scoring_files_dir = scoring_files_dir
         self.datasets = datasets # List of Dataset models
         self.use_different_id_as_gene = use_different_id_as_gene
+        self.sqlite_default_values = sqlite_default_values
+        self.has_rho = has_rho
         self.insert_block_max = insert_block_max
 
 
@@ -170,7 +171,10 @@ class SqliteExport:
             cols_extra.append('protein')
         elif omics_type == 'Metabolomics':
              cols_extra.append('metabolite')
-        cols_extra.extend(['"n.snps.in.model"', 'cv_R2_avg', '"pred.perf.R2"', 'nested_cv_fisher_pval', 'rho_avg', '"pred.perf.pval"', '"pred.perf.qval"'])
+        if self.has_rho:
+            cols_extra.extend(['"n.snps.in.model"', 'cv_R2_avg', '"pred.perf.R2"', 'nested_cv_fisher_pval', 'rho_avg', '"pred.perf.pval"', '"pred.perf.qval"'])
+        else:
+            cols_extra.extend(['"n.snps.in.model"', '"pred.perf.R2"', '"pred.perf.pval"', 'rho_avg', '"pred.perf.qval"'])
         cur.execute("DROP TABLE IF EXISTS extra;")
         cur.execute(f"CREATE TABLE extra({', '.join(cols_extra)})")
         return cols_extra
@@ -260,12 +264,17 @@ class SqliteExport:
             score_data['metabolite'] = metabolite.name if metabolite.name else metabolite.external_id
         metrics_keys = metrics
         score_data['"n.snps.in.model"'] = score.variants_number
-        score_data['cv_R2_avg'] = metrics['R2'] if 'R2' in metrics_keys else None
-        score_data['"pred.perf.R2"'] = None
-        score_data['nested_cv_fisher_pval'] = metrics['R2_pval'] if 'R2_pval' in metrics_keys else None
-        score_data['rho_avg'] = metrics['Rho'] if 'Rho' in metrics_keys else None
-        score_data['"pred.perf.pval"'] = metrics['Rho_pval'] if 'Rho_pval' in metrics_keys else None
         score_data['"pred.perf.qval"'] = None
+        if self.has_rho:
+            score_data['cv_R2_avg'] = metrics['R2'] if 'R2' in metrics_keys else None
+            score_data['"pred.perf.R2"'] = None
+            score_data['nested_cv_fisher_pval'] = metrics['R2_pval'] if 'R2_pval' in metrics_keys else None
+            score_data['rho_avg'] = metrics['Rho'] if 'Rho' in metrics_keys else None
+            score_data['"pred.perf.pval"'] = metrics['Rho_pval'] if 'Rho_pval' in metrics_keys else None
+        else:
+            score_data['"pred.perf.R2"'] = metrics['R2'] if 'R2' in metrics_keys else None
+            score_data['"pred.perf.pval"'] = metrics['R2_pval'] if 'R2_pval' in metrics_keys else None
+            score_data['rho_avg'] = metrics['Rho'] if 'Rho' in metrics_keys else None
         return score_data
 
 
@@ -284,10 +293,10 @@ class SqliteExport:
                 dataset_label = f'{ds_components[0]}_{ds_components[3]}_{ds_components[1]}_{ds_components[2]}'
                 method_name = self.methods_mapping[ds_components[2]]
                 platform_name = self.platforms_mapping[ds_components[1]]
-                if method_name != sqlite_default_values['method_name'] or platform_name != sqlite_default_values['platform_name']:
+                if method_name != self.sqlite_default_values['method_name'] or platform_name != self.sqlite_default_values['platform_name']:
                     print('\t> Skipped')
                     continue
-            dataset_label = dataset_label.replace(' - ','_').replace(' ','_').replace("'",'_').replace("-",'_')
+            dataset_label = dataset_label.replace(' - ','_').replace(' ','_').replace("'",'_').replace("-",'_').replace("/","-")
             sql_file = f'{dataset.id}_{dataset_label}.db'
             # print(f'dataset_name: {dataset_name}')
             # print(f'label: {dataset_label}')
@@ -310,7 +319,7 @@ class SqliteExport:
 
             # For GTEx datasets
             dataset_tissue = dataset.tissue.label
-            if dataset_tissue in self.tissues_mapping.keys():
+            if dataset_tissue in self.tissues_mapping.keys() and 'GTEx' in dataset.name:
                 dataset_dir = self.tissues_mapping[dataset_tissue]
             else:
                 dataset_dir = dataset.id

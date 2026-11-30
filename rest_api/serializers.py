@@ -144,6 +144,7 @@ class PlatformExtendedSerializer(PlatformSerializer):
 class DatasetLightSerializer(serializers.ModelSerializer):
     platform = PlatformSerializer(many=False, read_only=True)
     tissue = TissueSerializer(many=False, read_only=True)
+    # cell = TissueSerializer(many=False, read_only=True)
     samples_training = SampleSerializer(many=True, read_only=True)
     samples_validation = SampleSerializer(many=True, read_only=True)
     training_window = serializers.SerializerMethodField('get_training_window_label')
@@ -151,7 +152,7 @@ class DatasetLightSerializer(serializers.ModelSerializer):
     class Meta:
         model = Dataset
         meta_fields = ('id', 'name', 'platform', 'scores_count', 'omics_count', 'phewas_count', 'omics_type', 'method_name',
-                       'study_url', 'training_window', 'tissue', 'samples_training', 'samples_validation','scoring_files_urls')
+                       'study_url', 'training_window', 'reported_cell_tissue', 'tissue', 'samples_training', 'samples_validation','scoring_files_urls')
         fields = meta_fields
         read_only_fields = meta_fields
 
@@ -528,7 +529,7 @@ class ScoreLightSerializer(serializers.ModelSerializer):
         return PlatformSerializer(platform, many=False, read_only=True).data
 
     def get_tissue(self, obj):
-        ''' Get Platform model '''
+        ''' Get Tissue model '''
         tissue = obj.dataset.tissue
         return TissueSerializer(tissue, many=False, read_only=True).data
 
@@ -596,8 +597,8 @@ class PerformanceSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Performance
-        meta_fields = ('associated_opgs_id', 'publication', 'sample', 'platform', 'tissue',
-                       'performance_metrics', 'cohort_label',
+        meta_fields = ('associated_opgs_id', 'publication', 'sample', 'platform', 
+                       'tissue', 'performance_metrics', 'cohort_label',
                        'evaluation_type', 'performance_additional', 'covariates')
         fields = meta_fields
         read_only_fields = meta_fields
@@ -651,8 +652,8 @@ class ScoreMolecularTraitSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Score
-        meta_fields = ('id','name','variants_number','dataset_id','dataset_name','platform_version','publication','tissue','ancestry')
-        # meta_fields = ('id','variants_number','performance_range')
+        meta_fields = ('id','name','variants_number','dataset_id','dataset_name','platform_version',
+                       'publication','tissue','ancestry')
         fields = meta_fields
         read_only_fields = meta_fields
 
@@ -864,7 +865,7 @@ class ScoreWebsiteLightSerializer(serializers.ModelSerializer):
         return PlatformWebsiteSerializer(platform, many=False, read_only=True).data
 
     def get_tissue(self, obj):
-        ''' Get Platform model '''
+        ''' Get Tissue model '''
         tissue = obj.dataset.tissue
         return TissueWebsiteSerializer(tissue, many=False, read_only=True).data
 

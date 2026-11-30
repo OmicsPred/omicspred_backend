@@ -251,7 +251,7 @@ STATICFILES_FINDERS = [
 #  REST API Settings  #
 #---------------------#
 
-REST_API_VERSION = '1.2.1'
+REST_API_VERSION = '1.2.3'
 
 #REST_SAFELIST_IPS = [
 #    '127.0.0.1'

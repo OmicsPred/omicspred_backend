@@ -15,7 +15,7 @@ def run():
         'pathways': Pathway.objects.count(),
         'phenotypes': Phenotype.objects.count(),
         'phewas': ScorePheWAS.objects.count(),
-        'tissues': Tissue.objects.filter(type='tissue').count()
+        'tissues': Tissue.objects.count()
     }
 
     for info_name in new_info.keys():

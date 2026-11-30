@@ -51,6 +51,7 @@ def ens_rest_call(gene_name):
 
 def collect_data():
     # Collect gene information from the data file and store it in dictionaries
+    print("# Collect data from Ensembl file")
     with open(input_file) as f:
         for line in f:
             if line.startswith('#'):
@@ -101,14 +102,15 @@ def update_genes(ensg_stable_ids,ensg_hgncs,count_ensg_id_retrieved,count_hgnc_i
     # ensg_stable_ids = ens2hgnc.keys()
     # ensg_hgncs = hgnc2ens.keys()
     # Update Genes: ENSG and HGNC
-    print("- Update gene names, external IDs and biotypes")
     biotypes = ens_biotype.keys()
     op_genes = Gene.objects.all()
+    print(f"# Update gene names, external IDs and biotypes ({len(op_genes)})")
+    count = 0
     for op_gene in op_genes:
         is_updated = False
         if op_gene.external_id:
             if op_gene.external_id in ensg_stable_ids:
-                if not op_gene.name:
+                if not op_gene.name or op_gene.name == op_gene.external_id:
                     # print(f'- Found missing HGNC for {op_gene.external_id}: {ens2hgnc[op_gene.external_id]}')
                     op_gene.name = ens2hgnc[op_gene.external_id]
                     count_ensg_id_retrieved += 1
@@ -152,6 +154,12 @@ def update_genes(ensg_stable_ids,ensg_hgncs,count_ensg_id_retrieved,count_hgnc_i
 
         if is_updated == True:
             op_gene.save()
+
+        count += 1
+        if str(count).endswith('000'):
+            print(f'  - {count} genes done')
+    if not str(count).endswith('000'):
+        print(f'  - {count} genes done')
 
 
 def add_transcripts():

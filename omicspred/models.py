@@ -346,6 +346,7 @@ class Dataset(models.Model):
         default='',
         db_index=True
     )
+    reported_cell_tissue = models.TextField('Reported Cell/Tissue', null=True)
     tissue = models.ForeignKey(Tissue, on_delete=models.PROTECT, related_name='tissue_dataset', verbose_name='Tissue') # Tissue trait defining the sampled tissue
     scores_count = models.IntegerField('Associated Scores count', null=False)
     phewas_count = models.IntegerField('Associated PheWAS data count', default=0)
