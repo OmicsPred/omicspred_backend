@@ -79,6 +79,10 @@ class RestDatasetSearch(generics.ListAPIView):
             website = normalize_query_param(request_obj,'website')
             if website and str(website) == '1':
                 self.serializer_class = DatasetAncestrySerializer
+
+            table_filter = normalize_query_param(request_obj,'table_filter')
+            queryset = filter_data(queryset, table_filter,'dataset')
+
         except Dataset.DoesNotExist:
             queryset = []
         return queryset

@@ -9,12 +9,18 @@ class RestListPublications(generics.ListAPIView):
     serializer_class = PublicationExtendedSerializer
 
     def get_queryset(self):
+        request_obj = self.request
         # Fetch all the Publications
         queryset = Publication.objects.defer(*defer_dict['publication_defer']).all().prefetch_related(related_dict['publication_datasets']).order_by('id')
         # Filter by list of Publications IDs
-        opp_ids_list = get_ids_list(self.request)
+        opp_ids_list = get_ids_list(request_obj)
         if opp_ids_list:
             queryset = queryset.filter(id__in=opp_ids_list)
+
+        # Query selection filter - FOR PRIVATE USE CASE
+        tissue_id = normalize_query_param(request_obj,'tissue')
+        if tissue_id and tissue_id is not None:
+            queryset = queryset.filter(Q(publication_dataset__tissue_id=tissue_id)).distinct('id')
 
         return queryset
 

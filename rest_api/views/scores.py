@@ -132,13 +132,15 @@ class RestScoreSearch(generics.ListAPIView):
 
     def get_queryset(self):
         request_obj = self.request
+        website = normalize_query_param(request_obj,'website')
+        sort_field = normalize_query_param(request_obj, 'sort_field')
         include_ancestry = normalize_query_param(request_obj,'include_ancestry')
         # Fetch all the Scores
         if str(include_ancestry) == '0':
             self.serializer_class = ScoreLightSerializer
         else:
             self.serializer_class = ScoreSerializer
-        queryset = Score.objects.defer(*defer_dict['scores_defer']).select_related(*related_dict['score_dataset_full']).all().prefetch_related(*related_dict['molecular_traits']).order_by('num')
+        queryset = Score.objects.defer(*defer_dict['scores_defer']).select_related(*related_dict['score_dataset_full']).all().prefetch_related(*related_dict['molecular_traits'])
         params = 0
 
         # Search by list of Score IDs
@@ -216,9 +218,9 @@ class RestScoreSearch(generics.ListAPIView):
         if params == 0:
             queryset = []
         else:
-            # Sort data + distinct scores
-            queryset = sort_data_list(self.request,'score',queryset,distinct_col=['num'])
-            # # Distinct scores
-            # queryset = queryset.distinct('num')
-
+            # Sort data + distinct scores (costly operation)
+            if sort_field or not website:
+                queryset = sort_data_list(self.request,'score',queryset,distinct_col=['num'])
+            elif website and str(website) == '1':
+                queryset = queryset.order_by('dataset_id')
         return queryset

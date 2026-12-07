@@ -12,6 +12,9 @@ class RestMetabolomics(generics.ListAPIView):
         # Platform
         platform = self.kwargs['platform']
 
+        website = normalize_query_param(request_obj,'website')
+        sort_field = normalize_query_param(request_obj, 'sort_field')
+
         performance_metrics = normalize_query_param(request_obj,'include_performance_metrics')
         if str(performance_metrics) == '0':
             queryset = Score.objects.only(*only_dict['scores_pp_table']).select_related(*related_dict['score_dataset']).all().prefetch_related(*related_dict['metabolites']).order_by('num')
@@ -58,10 +61,11 @@ class RestMetabolomics(generics.ListAPIView):
         table_filter = normalize_query_param(request_obj,'table_filter')
         queryset = filter_data(queryset, table_filter)
 
-        # Sort data + distinct scores
-        queryset = sort_data_list(request_obj,'score',queryset,distinct_col=['num'])
-        # # Distinct scores
-        # queryset = queryset.distinct('num')
+        # Sort data + distinct scores (costly operation)
+        if sort_field or not website:
+            queryset = sort_data_list(request_obj,'score',queryset,distinct_col=['num'])
+        elif website and str(website) == '1':
+            queryset = queryset.order_by('dataset_id')
 
         return queryset
 
@@ -77,6 +81,9 @@ class RestProteomics(generics.ListAPIView):
         request_obj = self.request
         # Platform
         platform = self.kwargs['platform']
+
+        website = normalize_query_param(request_obj,'website')
+        sort_field = normalize_query_param(request_obj, 'sort_field')
 
         performance_metrics = normalize_query_param(request_obj,'include_performance_metrics')
         if str(performance_metrics) == '0':
@@ -133,11 +140,11 @@ class RestProteomics(generics.ListAPIView):
         table_filter = normalize_query_param(self.request,'table_filter')
         queryset = filter_data(queryset, table_filter)
 
-        # Sort data + distinct scores
-        # queryset = sort_data_list(self.request,'score',queryset)
-        queryset = sort_data_list(self.request,'score',queryset,distinct_col=['num'])
-        # # Distinct scores
-        # queryset = queryset.distinct('num')
+        # Sort data + distinct scores (costly operation)
+        if sort_field or not website:
+            queryset = sort_data_list(request_obj,'score',queryset,distinct_col=['num'])
+        elif website and str(website) == '1':
+            queryset = queryset.order_by('dataset_id')
 
         return queryset
 
@@ -153,6 +160,9 @@ class RestTranscriptomics(generics.ListAPIView):
         request_obj = self.request
         # Platform
         platform = self.kwargs['platform']
+
+        website = normalize_query_param(request_obj,'website')
+        sort_field = normalize_query_param(request_obj, 'sort_field')
 
         performance_metrics = normalize_query_param(request_obj,'include_performance_metrics')
         if str(performance_metrics) == '0':
@@ -198,10 +208,10 @@ class RestTranscriptomics(generics.ListAPIView):
         # table_filter = normalize_query_param(request,'table_filter')
         # queryset = filter_data(queryset, table_filter)
 
-        # Sort data + distinct scores
-        # queryset = sort_data_list(self.request,'score',queryset,distinct_col=['num'])
-        queryset = sort_data_list(request_obj,'score',queryset)
-        # # Distinct scores
-        # queryset = queryset.distinct('num')
+        # Sort data + distinct scores (costly operation)
+        if sort_field or not website:
+            queryset = sort_data_list(request_obj,'score',queryset)
+        elif website and str(website) == '1':
+            queryset = queryset.order_by('dataset_id')
 
         return queryset

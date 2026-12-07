@@ -329,7 +329,7 @@ class Dataset(models.Model):
     num = models.IntegerField('Dataset Number (OPD)', primary_key=True)
     id = models.CharField('Dataset ID (OPD)', max_length=20, db_index=True)
     name = models.CharField('Dataset name', max_length=150, null=True)
-    publication = models.ForeignKey(Publication, on_delete=models.PROTECT, related_name='datasets', verbose_name='Publication')
+    publication = models.ForeignKey(Publication, on_delete=models.PROTECT, related_name='publication_dataset', verbose_name='Publication')
     platform = models.ForeignKey(Platform, on_delete=models.PROTECT, related_name='platform_dataset', verbose_name='Platform')
     omics_count = models.IntegerField('Omics Entities count', null=False)
     omics_type = models.CharField('Omics type', max_length=50)

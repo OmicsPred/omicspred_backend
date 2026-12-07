@@ -84,12 +84,22 @@ class ExportSQLiteTest(TestCase):
         cursor.execute(f"SELECT COUNT(*) FROM {table_name};")
         return cursor.fetchone()[0]
 
+    def get_sqlite_export_object(self, datasets):
+        return SqliteExport(
+            self.opp_id,
+            self.output_sqlite_dir,
+            self.scoring_files_dir,
+            datasets,
+            self.use_different_id_as_gene,
+            sqlite_default_values,
+            self.has_rho
+        )
 
     def test_sqlite_export(self):
         print("\n## Test SQLite export ##")
         print("> Test SQLite export")
         datasets = Dataset.objects.filter(id=self.opd_id)
-        sqlite_export = SqliteExport(self.opp_id,self.output_sqlite_dir,self.scoring_files_dir,datasets,self.use_different_id_as_gene,sqlite_default_values,self.has_rho)
+        sqlite_export = self.get_sqlite_export_object(datasets)
         sqlite_export.generate_sqlite_files(True)
 
         sqlite_ref_connection = sqlite3.connect(self.ref_sqlite_filepath)
@@ -131,7 +141,7 @@ class ExportSQLiteTest(TestCase):
     def test_sqlite_export_has_expected_tables(self):
         print("> Test SQLite export tables")
         datasets = Dataset.objects.filter(id=self.opd_id)
-        sqlite_export = SqliteExport(self.opp_id,self.output_sqlite_dir,self.scoring_files_dir,datasets,self.use_different_id_as_gene,self.has_rho)
+        sqlite_export = self.get_sqlite_export_object(datasets)
         sqlite_export.generate_sqlite_files(True)
 
         sqlite_output_connection = sqlite3.connect(self.output_sqlite_filepath)
@@ -146,7 +156,7 @@ class ExportSQLiteTest(TestCase):
     def test_sqlite_export_has_expected_schema(self):
         print("> Test SQLite export schema")
         datasets = Dataset.objects.filter(id=self.opd_id)
-        sqlite_export = SqliteExport(self.opp_id,self.output_sqlite_dir,self.scoring_files_dir,datasets,self.use_different_id_as_gene,self.has_rho)
+        sqlite_export = self.get_sqlite_export_object(datasets)
         sqlite_export.generate_sqlite_files(skip_zip=True)
 
         sqlite_output_connection = sqlite3.connect(self.output_sqlite_filepath)
@@ -168,7 +178,7 @@ class ExportSQLiteTest(TestCase):
     def test_sqlite_export_has_expected_row_counts(self):
         print("> Test SQLite export row counts")
         datasets = Dataset.objects.filter(id=self.opd_id)
-        sqlite_export = SqliteExport(self.opp_id,self.output_sqlite_dir,self.scoring_files_dir,datasets,self.use_different_id_as_gene,self.has_rho)
+        sqlite_export = self.get_sqlite_export_object(datasets)
         sqlite_export.generate_sqlite_files(skip_zip=True)
 
         sqlite_output_connection = sqlite3.connect(self.output_sqlite_filepath)
@@ -183,18 +193,11 @@ class ExportSQLiteTest(TestCase):
         self.assertGreater(weights_count, 0)
         self.assertEqual(sample_info_count, 1)
 
+
     def test_sqlite_export_with_opgs_id_as_gene(self):
         print("> Test SQLite export with opgs_id as gene")
         datasets = Dataset.objects.filter(id=self.opd_id)
-        sqlite_export = SqliteExport(
-            self.opp_id,
-            self.output_sqlite_dir,
-            self.scoring_files_dir,
-            datasets,
-            'opgs_id',
-            False,
-            self.has_rho
-        )
+        sqlite_export = self.get_sqlite_export_object(datasets)
         sqlite_export.generate_sqlite_files(skip_zip=True)
 
         sqlite_output_connection = sqlite3.connect(self.output_sqlite_filepath)
@@ -217,14 +220,7 @@ class ExportSQLiteTest(TestCase):
     def test_sqlite_export_matches_reference_row_counts(self):
         print("> Test SQLite export matches reference row counts")
         datasets = Dataset.objects.filter(id=self.opd_id)
-        sqlite_export = SqliteExport(
-            self.opp_id,
-            self.output_sqlite_dir,
-            self.scoring_files_dir,
-            datasets,
-            self.use_different_id_as_gene,
-            self.has_rho
-        )
+        sqlite_export = self.get_sqlite_export_object(datasets)
         sqlite_export.generate_sqlite_files(skip_zip=True)
 
         sqlite_ref_connection = sqlite3.connect(self.ref_sqlite_filepath)
@@ -264,14 +260,7 @@ class ExportSQLiteTest(TestCase):
     def test_sqlite_export_skip_zip_keeps_db_file(self):
         print("> Test SQLite export skip zip keeps db file")
         datasets = Dataset.objects.filter(id=self.opd_id)
-        sqlite_export = SqliteExport(
-            self.opp_id,
-            self.output_sqlite_dir,
-            self.scoring_files_dir,
-            datasets,
-            self.use_different_id_as_gene,
-            self.has_rho
-        )
+        sqlite_export = self.get_sqlite_export_object(datasets)
         sqlite_export.generate_sqlite_files(skip_zip=True)
 
         self.assertTrue(os.path.exists(self.output_sqlite_filepath))
@@ -282,15 +271,7 @@ class ExportSQLiteTest(TestCase):
         print("> Test sample_info matches sum of training samples")
         dataset = Dataset.objects.get(id=self.opd_id)
         expected = sum(s.sample_number for s in dataset.samples_training.all())
-
-        sqlite_export = SqliteExport(
-            self.opp_id,
-            self.output_sqlite_dir,
-            self.scoring_files_dir,
-            [dataset],
-            self.use_different_id_as_gene,
-            self.has_rho
-        )
+        sqlite_export = self.get_sqlite_export_object([dataset])
         sqlite_export.generate_sqlite_files(skip_zip=True)
 
         conn = sqlite3.connect(self.output_sqlite_filepath)

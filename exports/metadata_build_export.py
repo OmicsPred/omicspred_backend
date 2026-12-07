@@ -3,17 +3,17 @@ import sqlite3
 from datetime import date
 from omicspred.models import *
 from exports.exports import OPExport, fields_to_export, dataset_files
-from exports.config import use_dataset_name
 
 class MetadataExport:
 
     file_url_prefix = 'https://app.box.com/s/'
     nested_attr_sep = '__'
 
-    def __init__(self, exports_dir:str, sqlite_dir:str, dataset:Dataset):
+    def __init__(self, exports_dir:str, sqlite_dir:str, use_dataset_name:bool, dataset:Dataset):
         self.dataset = dataset
         self.dataset_id = dataset.id
         self.sqlite_dir = None
+        self.use_dataset_name = use_dataset_name
         if sqlite_dir:
            self.sqlite_dir = f'{sqlite_dir}/{self.dataset_id}'
         self.data = {
@@ -38,7 +38,7 @@ class MetadataExport:
                 exit()
         if self.sqlite_file:
             filename = self.sqlite_file.replace('.db','_metadata.xlsx')
-        elif use_dataset_name == True:
+        elif self.use_dataset_name == True:
             fn_raw_prefix = f'{self.dataset_id}_{self.dataset.name}'
             fn_prefix = fn_raw_prefix.replace(' - ','_').replace('.','_').replace(' ','_').replace('__','_').replace('/','-')
             filename = f'{fn_prefix}_metadata.xlsx'
