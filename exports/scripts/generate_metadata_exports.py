@@ -1,6 +1,6 @@
 from exports.metadata_build_export import MetadataExport
 from exports.datasets import DatasetsSelection
-from exports.config import metadata_exports_dir, sqlite_exports_dir
+from exports.config import metadata_exports_dir, sqlite_exports_dir, use_dataset_name
 
 
 def run():
@@ -17,5 +17,5 @@ def run():
         print(f"- Dataset {dataset_id} ({count_dataset}/{datasets_total})")
         
         # Prepare data for exports
-        metadata2export = MetadataExport(metadata_exports_dir,sqlite_exports_dir, dataset)
+        metadata2export = MetadataExport(metadata_exports_dir,sqlite_exports_dir, use_dataset_name, dataset)
         metadata2export.generate_metadata()

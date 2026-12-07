@@ -4,7 +4,7 @@ from django.test import TestCase
 from django.db.models import Q
 from omicspred.models import *
 from exports.metadata_build_export import MetadataExport
-from exports.tests.config import metadata_exports_dir, sqlite_exports_dir, dataset_selection
+from exports.tests.config import metadata_exports_dir, sqlite_exports_dir, use_dataset_name, dataset_selection
 
 
 class ExportMetadataTest(TestCase):
@@ -92,7 +92,7 @@ class ExportMetadataTest(TestCase):
 
         datasets = Dataset.objects.filter(param).order_by('num')
         dataset = datasets[0]
-        metadata2export = MetadataExport(self.output_export_dir,sqlite_exports_dir, dataset)
+        metadata2export = MetadataExport(self.output_export_dir,sqlite_exports_dir, use_dataset_name, dataset)
         metadata2export.generate_metadata()
 
         self.check_file()
@@ -108,7 +108,7 @@ class ExportMetadataTest(TestCase):
 
         datasets = Dataset.objects.filter(param).order_by('num')
         dataset = datasets[0]
-        metadata2export = MetadataExport(self.output_export_dir, sqlite_exports_dir, dataset)
+        metadata2export = MetadataExport(self.output_export_dir, sqlite_exports_dir, use_dataset_name, dataset)
         metadata2export.generate_metadata()
 
         self.check_file()
@@ -124,7 +124,7 @@ class ExportMetadataTest(TestCase):
 
         datasets = Dataset.objects.filter(param).order_by('num')
         dataset = datasets[0]
-        metadata2export = MetadataExport(self.output_export_dir, sqlite_exports_dir, dataset)
+        metadata2export = MetadataExport(self.output_export_dir, sqlite_exports_dir, use_dataset_name, dataset)
         metadata2export.generate_metadata()
 
         self.check_file()
