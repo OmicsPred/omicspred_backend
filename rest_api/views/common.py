@@ -106,7 +106,7 @@ related_dict = {
     'dataset_select': ['platform', 'platform__platform_master', 'publication', 'tissue'],
     'dataset_prefetch': ['samples_training', 'samples_training__cohorts', 'samples_validation', 'samples_validation__cohorts'],
     'platform_prefetch': ['platform_version', 'platform_version__platform_dataset'],
-    'publication_datasets': Prefetch('datasets', queryset=Dataset.objects.select_related('platform', 'platform__platform_master', 'tissue').all().prefetch_related('samples_training', 'samples_training__cohorts', 'samples_validation', 'samples_validation__cohorts').order_by('num')),
+    'publication_datasets': Prefetch('publication_dataset', queryset=Dataset.objects.select_related('platform', 'platform__platform_master', 'tissue').all().prefetch_related('samples_training', 'samples_training__cohorts', 'samples_validation', 'samples_validation__cohorts').order_by('num')),
     'score_dataset': ['dataset', 'dataset__tissue', 'dataset__publication', 'dataset__platform'],
     'score_dataset_full': [
         'dataset',
