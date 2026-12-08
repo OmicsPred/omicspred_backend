@@ -16,24 +16,30 @@ class TissueDocument(Document):
     """ Tissue elasticsearch document """
     # 'label' preferred over 'name' to be more visible in the results
     label = fields.TextField(
-        analyzer=name_delimiter#,
-        # fields={
-        #     'raw': fields.KeywordField()
-        # }
+        analyzer=name_delimiter#
     )
     id = fields.TextField(analyzer=id_analyzer)
     id_colon = fields.TextField(analyzer=id_analyzer)
     description = fields.TextField(
-        analyzer=word_delimiter#,
-        # fields={
-        #     'raw': fields.KeywordField()
-        # }
+        analyzer=word_delimiter
+    )
+    reported_cell_tissue= fields.TextField(
+        analyzer=word_delimiter
     )
     scores_count = fields.IntegerField(index=False, doc_values=False)
 
     def prepare_id_colon(self, instance):
         return instance.id.replace('_',':')
 
+    def prepare_reported_cell_tissue(self, instance):
+        reported_cell_tissue_list = set()
+        for dataset in instance.tissue_dataset.all():
+            cell_tissue = dataset.reported_cell_tissue
+            if cell_tissue and cell_tissue.strip() != '':
+                cell_tissue = cell_tissue.strip()
+                cell_tissue = cell_tissue.split(' [')[0]
+                reported_cell_tissue_list.add(cell_tissue)
+        return list(reported_cell_tissue_list)
 
     class Index:
         name = settings.ELASTICSEARCH_INDEX_NAMES[__name__]
