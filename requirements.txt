@@ -1,9 +1,7 @@
 #### Django library ####
-Django==6.0.10
+Django==6.0.11
 #### Python PostgreSQL library ####
-# psycopg2-binary==2.9.11
-psycopg[binary]==3.3.9
-# psycopg==3.2.10
+psycopg[binary]==3.3.10
 #### Django REST API libraries ####
 djangorestframework==3.18.3
 django-cors-headers==4.9.0
