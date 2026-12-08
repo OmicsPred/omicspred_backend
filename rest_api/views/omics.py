@@ -205,8 +205,8 @@ class RestTranscriptomics(generics.ListAPIView):
             queryset = queryset.filter(reduce(operator.or_,query_filter_list))
 
         # Table filter data - FOR PRIVATE USE CASE
-        # table_filter = normalize_query_param(request,'table_filter')
-        # queryset = filter_data(queryset, table_filter)
+        table_filter = normalize_query_param(self.request,'table_filter')
+        queryset = filter_data(queryset, table_filter)
 
         # Sort data + distinct scores (costly operation)
         if sort_field or not website:

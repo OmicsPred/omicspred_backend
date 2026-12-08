@@ -194,7 +194,7 @@ class DatasetPheWASPublicationSerializer(DatasetSerializer):
 
 class PublicationExtendedSerializer(PublicationSerializer):
     date_release = serializers.SerializerMethodField('get_date_released')
-    datasets = DatasetLightSerializer(many=True, read_only=True)
+    datasets = serializers.SerializerMethodField()
 
     class Meta(PublicationSerializer.Meta):
         meta_fields = ('publication_type', 'date_release', 'authors', 'datasets', 'phewas_count')
@@ -203,6 +203,11 @@ class PublicationExtendedSerializer(PublicationSerializer):
 
     def get_date_released(self, obj):
         return obj.date_released
+
+    def get_datasets(self, obj):
+        ''' Get Dataset models '''
+        datasets = obj.publication_dataset.all()
+        return DatasetLightSerializer(datasets, many=True, read_only=True).data
 
 
 #### Pathway ####

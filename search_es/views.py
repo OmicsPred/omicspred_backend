@@ -14,7 +14,7 @@ def query_fields():
             'genes.external_id^2','genes.name^2','genes.synonyms_list^2','genes.description',
             'proteins.external_id^2','proteins.names^2','proteins.synonyms_list^2','proteins.description',
             'metabolites.external_id^2','metabolites.name^2','metabolites.synonyms_list^2','metabolites.description',
-            'phenotype_score.score_id']
+            'reported_cell_tissue','phenotype_score.score_id']
 
 
 def get_search(query:str, exclude_pathways:str=None):

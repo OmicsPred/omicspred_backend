@@ -152,6 +152,9 @@ def filter_data(queryset, filter_params, data_type:str='score') -> QuerySet:
     if 'platform' in filters_data:
         query_filter_list.append(Q(**{f'{query_prefix}platform__name__exact': filters_data['platform']}))
 
+    if 'platform_version' in filters_data:
+        query_filter_list.append(Q(**{f'{query_prefix}platform__version__exact': filters_data['platform_version']}))
+
     if 'omics_type' in filters_data:
         query_filter_list.append(Q(**{f'{query_prefix}platform__platform_master__type__exact': filters_data['omics_type']}))
 
