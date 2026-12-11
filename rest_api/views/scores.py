@@ -30,7 +30,13 @@ class RestListScores(generics.ListAPIView):
         table_filter = normalize_query_param(request_obj,'table_filter')
         queryset = filter_data(queryset, table_filter)
         # Sort data
-        queryset = sort_data_list(request_obj,'score',queryset)
+
+        # Sort data + distinct scores (costly operation)
+        sort_field = normalize_query_param(request_obj, 'sort_field')
+        if sort_field or not website:
+            queryset = sort_data_list(request_obj,'score',queryset)
+        elif website and str(website) == '1':
+            queryset = queryset.order_by('dataset_id')
         return queryset
 
 
