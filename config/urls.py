@@ -36,8 +36,8 @@ if settings.PUBLIC_SITE == False:
 # Debug SQL queries
 if settings.DEBUG:
     from django.urls import include
-    import debug_toolbar
+    from debug_toolbar.toolbar import debug_toolbar_urls
     urlpatterns = [
-        path('__debug__/', include(debug_toolbar.urls)),
-    ] + urlpatterns
+        *urlpatterns,
+    ] + debug_toolbar_urls()
     from django.conf.urls.static import static
