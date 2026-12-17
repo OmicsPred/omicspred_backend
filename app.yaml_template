@@ -1,5 +1,5 @@
 # [START django_app]
-runtime: python311
+runtime: python315
 
 service: <service_name>
 
@@ -26,6 +26,7 @@ automatic_scaling:
 env_variables:
     SECRET_KEY: <django_secret_key>
     ALLOWED_HOSTS: '*'
+    CORS_REGEXP: <regexp to the website URL(s)>
     IS_TEST: 'False'
     PUBLIC_SITE: 'True'
     DEBUG: 'False'
@@ -36,13 +37,6 @@ env_variables:
     DATABASE_PORT: '<db_port>'
     DATABASE_PORT_LOCAL: '<db_port_local>'
     DATABASE_HOST: '<db_host>' # e.g.: localhost, IP address, /cloudsql/...
-    # OmicsPred Applications database #
-    DATABASE_NAME_2: '<applications_db_name>' # e.g.: omicspred_applications
-    DATABASE_USER_2: '<db_user>'
-    DATABASE_PASSWORD_2: '<db_password>'
-    DATABASE_PORT_2: '<db_port>'
-    DATABASE_PORT_LOCAL_2: '<db_port_local>'
-    DATABASE_HOST_2: '<db_host>' # e.g.: localhost, IP address, /cloudsql/...
     # OmicsPred Plot database #
     DATABASE_NAME_3: '<plot_db_name>' # e.g.: omicspred_plot
     DATABASE_USER_3: '<db_user>'
