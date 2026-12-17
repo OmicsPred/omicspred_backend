@@ -8,13 +8,18 @@ def run():
     data = {}
     data_keys = set()
     print("## Fetch Datasets ##")
+
+
     # Takes few minutes to run the datasets querysets but it makes the rest of the script faster
-    datasets = Dataset.objects.select_related('platform','tissue').all().prefetch_related('dataset_score','dataset_score__genes','dataset_score__proteins','dataset_score__metabolites').order_by('num')
+    datasets = Dataset.objects.all().order_by('num')
     total_datasets = len(datasets)
     count_dataset = 0
-    for dataset in datasets:
+    for dataset_obj in datasets:
         count_dataset += 1
-        print(f"# Dataset {dataset.id} ({count_dataset}/{total_datasets})")
+        dataset_num = dataset_obj.num
+        print(f"# Dataset {dataset_obj.id} ({count_dataset}/{total_datasets})")
+        print("  - Fetch dataset data")
+        dataset = Dataset.objects.select_related('platform','tissue').prefetch_related('dataset_score','dataset_score__genes','dataset_score__proteins','dataset_score__metabolites').get(num=dataset_num)
         omics_type = dataset.omics_type
         tissue_id = dataset.tissue.id
         platform_id = dataset.platform.id
@@ -39,7 +44,7 @@ def run():
             elif omics_type == "metabolite":
                 mt_list = score.metabolites.all()
             if len(mt_list) == 0:
-                print(f"- No molecular trait found for score {score.id}")
+                print(f"  - No molecular trait found for score {score.id}")
 
             # If a score is mapped to more than 1 molecular trait, each molecular trait will be used as a distinct trait
             for mt in mt_list:
